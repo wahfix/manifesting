@@ -1,4 +1,4 @@
-# AGENT WORKFLOW — Mandatory Development Process
+# AGENT WORKFLOW: Mandatory Development Process
 
 Every code change MUST follow this workflow. Do not skip steps. Do not reorder steps.
 
@@ -43,7 +43,7 @@ Before anything else (even UNDERSTAND), the project's build specification MUST b
    in detail, and precisely. Confirm it with the operator before considering it valid.
 3. Only proceed to UNDERSTAND once the specification is read (or created and confirmed).
 
-**Violation equals total failure** — never write code without the build specification.
+**Violation equals total failure**: never write code without the build specification.
 
 ---
 
@@ -52,7 +52,7 @@ Before anything else (even UNDERSTAND), the project's build specification MUST b
 Before writing any code:
 
 0. `MASTER_BUILD_SPECIFICATION.md` at the project root has been read (or created via detailed
-   operator Q&A) — Step 0. Never skip it.
+   operator Q&A), Step 0. Never skip it.
 1. Read the user's request completely. Do not assume intent.
 2. Identify the domain context (if applicable: project-specific contexts from the spec).
 3. Identify which layers are involved (Entry, Action, Service, Repository, Entity/Model, Contracts).
@@ -73,7 +73,7 @@ Is this a new feature or modification?
 │   │   └── NO → Identify required layers, check template conventions
 │   └── Does it need validation?
 │       ├── YES → Use RuledAction (implements RuledActionContract, define rules())
-│       └── NO → Use regular Action (NO rules() method — never add dead code)
+│       └── NO → Use regular Action (NO rules() method, never add dead code)
 ├── Modification
 │   ├── Which files are affected?
 │   └── Is the modification within scope of the original feature?
@@ -230,7 +230,7 @@ For a new CRUD feature:
 - [ ] Actions created: Create, Update, Delete, Get, GetAll (as needed)
 - [ ] RuledActions have `rules()` method (ONLY if validation needed)
 - [ ] Services created only if cross-cutting logic is reused
-- [ ] Entry point created (thin — delegates to Actions) if explicitly requested
+- [ ] Entry point created (thin, delegates to Actions) if explicitly requested
 - [ ] Frontend created (if requested): Index, Create, Edit, Show
 - [ ] Tests created (if asked)
 - [ ] No dead code: no method/parameter/`rules()`/`$payload` that is not used

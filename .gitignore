@@ -1,18 +1,9 @@
-# Artefak hasil distribusi bin/ainstruct (alias ainstruct) — hanya untuk proyek konsumen,
+# Artefak adopsi manual opencode dari templates/<Framework>/, hanya untuk proyek konsumen,
 # DILARANG di-commit ke repository authoring ini.
 /ai-instructions/
-CLAUDE.md
-GEMINI.md
-.cursorrules
-.windsurfrules
-.continuerules
-.clinerules/
-.cursor/
-.github/copilot-instructions.md
-.aider.conf.yml
 opencode.json
 .opencode/
-# Config authoring milik repo ini (default agent plenger + tim authoring) — WAJIB ter-track.
+# Config authoring milik repo ini (default agent plenger + tim authoring): WAJIB ter-track.
 !.opencode/
 !.opencode/opencode.json
 !.opencode/agents/
@@ -37,11 +28,6 @@ opencode.json
 # Work-notes (checkpoint kerja) tidak pernah di-commit.
 .opencode/work-notes/
 
-# Tooling paket (composer / npm) — jangan di-commit.
-/vendor/
+# Tooling npm: jangan di-commit.
 /node_modules/
-/composer.lock
 /package-lock.json
-
-# Cache PHPUnit
-/.phpunit.cache/

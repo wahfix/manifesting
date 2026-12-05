@@ -1,4 +1,4 @@
-# DATABASE — Migrations, Models, Queries, Factories
+# DATABASE: Migrations, Models, Queries, Factories
 
 This file defines database rules: migrations, Eloquent relationships, factories, seeders, query patterns, transactions, and indexing conventions.
 
@@ -29,20 +29,20 @@ Schema::create('web_articles', function (Blueprint $table) {
 
 ### Column Rules
 
-- Use `$table->id()` for auto-incrementing integer primary keys (project convention — see `03-architecture.md` Architectural Decision #7).
+- Use `$table->id()` for auto-incrementing integer primary keys (project convention, see `03-architecture.md` Architectural Decision #7).
 - Use `$table->string()` for VARCHAR; `$table->text()` for long content.
 - Use `$table->timestamp()` for datetime columns, not `$table->dateTime()`.
 - Use `$table->boolean()` for flags; `$table->integer()` for counters/enums-as-int.
 - Use `$table->json()` for structured data when the column is array/JSON.
 - Always use `$table->timestamps()` for `created_at`/`updated_at`.
-- Soft deletes: `$table->softDeletes()` — only when business requires recovery.
+- Soft deletes: `$table->softDeletes()`, only when business requires recovery.
 
 ### Foreign Keys
 
 - Always use `->constrained()` on foreign key migrations (enforces referential integrity at DB level).
 - Use `->constrained('table_name')` when the table name cannot be inferred from the column name.
 - Use `->nullOnDelete()` for optional relationships; `->cascadeOnDelete()` for owned relationships.
-- Pivot tables do NOT use `$table->id()` — use `$table->foreignId()` pairs instead.
+- Pivot tables do NOT use `$table->id()`: use `$table->foreignId()` pairs instead.
 
 ```php
 // Canonical: foreign key with constraint
@@ -58,7 +58,7 @@ $table->foreignId('group_id')->constrained()->cascadeOnDelete();
 - Add index on foreign key columns used in WHERE/JOIN.
 - Add index on `slug` columns (used by `findBySlug()`).
 - Add composite index when queries filter on multiple columns frequently.
-- Do NOT over-index — each index slows writes.
+- Do NOT over-index: each index slows writes.
 
 ```php
 $table->string('slug')->unique();
@@ -89,7 +89,7 @@ $table->index(['parent_id', 'type']); // composite index
 
 ### Polymorphic Taxonomy (LingSID-specific)
 
-The project uses a polymorphic taxonomy system — see `03-architecture.md` Reusable Taxonomy section. Models opt in via `HasGroups` / `HasMetadata` traits. Do NOT hardcode group behavior; use the traits and `GroupEnum`.
+The project uses a polymorphic taxonomy system: see `03-architecture.md` Reusable Taxonomy section. Models opt in via `HasGroups` / `HasMetadata` traits. Do NOT hardcode group behavior; use the traits and `GroupEnum`.
 
 ```php
 // Canonical: HasGroups trait
@@ -103,7 +103,7 @@ public function groups(): MorphToMany
 
 - Define relationships on the **owning** model (the one that "has").
 - Use `$fillable` on pivot data when needed for mass assignment.
-- Eager-load relationships to avoid N+1 queries — see Query Patterns below.
+- Eager-load relationships to avoid N+1 queries: see Query Patterns below.
 - Do NOT put business logic in relationship methods.
 
 ---
@@ -136,10 +136,10 @@ class WebArticle extends Model
 ### Rules
 
 - Always declare `$table` explicitly (do not rely on Laravel's pluralization guess).
-- Always declare `$fillable` — never leave it empty or missing.
+- Always declare `$fillable`, never leave it empty or missing.
 - Use `$casts` for dates, JSON, enums, and decimals.
 - Use `$hidden` for sensitive columns (`password`, `remember_token`).
-- Models do NOT contain business logic — business logic belongs in Actions/Services (see `03-architecture.md`).
+- Models do NOT contain business logic: business logic belongs in Actions/Services (see `03-architecture.md`).
 - Use traits for cross-cutting model concerns (`HasGroups`, `HasMetadata`, `HasFactory`).
 
 ---
@@ -175,14 +175,14 @@ class GroupRepository extends ModelRepository
 
 - Use `select()` to limit columns when only a subset is needed (especially for lists/exports).
 - Use `whereHas()` / `whereDoesntHave()` for relationship-based filtering.
-- Use `orderBy()` explicitly — do not rely on database insertion order.
-- Use `paginate()` for large result sets — never `->get()` on unbounded queries.
+- Use `orderBy()` explicitly: do not rely on database insertion order.
+- Use `paginate()` for large result sets, never `->get()` on unbounded queries.
 - Use `chunk()` or `cursor()` for processing large datasets in memory-efficient ways.
 
 ### Forbidden Query Patterns
 
-- ❌ `Model::all()` in controllers/actions — use repository methods.
-- ❌ `DB::table()` raw queries without strong justification — use Eloquent.
+- ❌ `Model::all()` in controllers/actions: use repository methods.
+- ❌ `DB::table()` raw queries without strong justification: use Eloquent.
 - ❌ Raw SQL string interpolation (`DB::select("SELECT * FROM users WHERE id = $id")`).
 - ❌ Unbounded `->get()` on queries that could return thousands of rows.
 
@@ -214,8 +214,8 @@ DB::transaction(function () use ($payload) {
 
 - Use `DB::transaction()` for multi-step mutations.
 - Do NOT wrap single operations in transactions (unnecessary overhead).
-- Transactions MUST be short — do not make API calls or heavy processing inside a transaction.
-- If a transaction throws, Laravel auto-rolls-back — do NOT manually catch and retry without re-throwing.
+- Transactions MUST be short: do not make API calls or heavy processing inside a transaction.
+- If a transaction throws, Laravel auto-rolls-back: do NOT manually catch and retry without re-throwing.
 
 ---
 
@@ -247,7 +247,7 @@ class WebArticleFactory extends Factory
 
 ### Rules
 
-- Use `User::factory()` as default foreign key value — it resolves via relationship.
+- Use `User::factory()` as default foreign key value: it resolves via relationship.
 - Override defaults in tests: `User::factory()->create(['name' => 'Admin'])`.
 - Factory data MUST be realistic but deterministic (use `$this->faker`).
 - Do NOT put business logic in factories.
@@ -260,7 +260,7 @@ class WebArticleFactory extends Factory
 
 - One seeder per context/domain in `database/seeders/`.
 - System data seeders (GroupEnum-based groups, default roles) run via `DatabaseSeeder`.
-- Use `firstOrCreate()` for idempotent seeding — re-running does not create duplicates.
+- Use `firstOrCreate()` for idempotent seeding: re-running does not create duplicates.
 
 ```php
 class GroupSeeder extends Seeder
@@ -279,7 +279,7 @@ class GroupSeeder extends Seeder
 
 ### Rules
 
-- Seeders MUST be idempotent — safe to run multiple times.
+- Seeders MUST be idempotent: safe to run multiple times.
 - Use `firstOrCreate()` / `updateOrCreate()` instead of `create()` for system data.
 - Test data seeders (for development) go in `database/seeders/` but are NOT referenced from `DatabaseSeeder` in production.
 - Production seeders are for system constants, default roles/permissions, and reference data only.
@@ -299,30 +299,30 @@ class GroupSeeder extends Seeder
 
 ## Performance-Conscious Coding
 
-Every feature that touches data gets a performance lens — applied during implementation, not as
+Every feature that touches data gets a performance lens: applied during implementation, not as
 an afterthought. The customer-facing symptom is a slow page; the reproducible causes are below.
 
-### Per Query — no N+1, no over-fetch
+### Per Query: no N+1, no over-fetch
 
 - Eager load relations traversed in loops (`->with('relation')`); if a loop accesses
   `$item->relation`, `with()` is mandatory (see `05-naming.md`/patterns above).
 - Select only the columns the feature needs for large reads (`->select()` / `->pluck()` /
   `->pluck(... 'keyBy')`).
-- Prefer aggregate queries over read-then-loop: `groupBy`, `withCount`, `min`/`max` — never
+- Prefer aggregate queries over read-then-loop: `groupBy`, `withCount`, `min`/`max`, never
   `count($model->items)` inside a loop.
 - Avoid per-row queries: replace `find()` inside a loop with `whereIn()`; map results once.
 - Batch mutations: `insert()`/`upsert()` for bulk, chunked processing for large sets
-  (`->chunkById()` / cursor) — never load a big table into memory.
+  (`->chunkById()` / cursor), never load a big table into memory.
 
-### Per Migration — make the index part of the schema
+### Per Migration: make the index part of the schema
 
 - Index every column used in WHERE/JOIN/ORDER beyond the primary key; composite index for
   multi-column filters (ordering: first high-selectivity, then filter order).
-- `->foreignId()` must pair with `->constrained()` — referential integrity is also an
+- `->foreignId()` must pair with `->constrained()`: referential integrity is also an
   index/perf guarantee.
-- Add the index **in the migration that creates the column** — not as a later patch.
+- Add the index **in the migration that creates the column**, not as a later patch.
 
-### Per List/Collection — paginate, always
+### Per List/Collection: paginate, always
 
 - Paginate or cursor-paginate every listing (`->paginate()` / `->cursorPaginate()`); never emit
   an unbounded table.
@@ -331,7 +331,7 @@ an afterthought. The customer-facing symptom is a slow page; the reproducible ca
 
 ### Verification
 
-- Confirm with the query log (Debugbar/Telescope — `09-tools.md`) that a page issues the
+- Confirm with the query log (Debugbar/Telescope, `09-tools.md`) that a page issues the
   expected number of queries; if the number grows with row count, that is N+1 and it is a bug.
 - Frontend: verify lists/selects are not re-fetched per render (`14-frontend.md`) and heavy
   computed values are memoized.

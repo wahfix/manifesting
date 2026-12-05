@@ -1,4 +1,4 @@
-# SECURITY — Rules, Auth, Validation
+# SECURITY: Rules, Auth, Validation
 
 This file defines security rules, authentication/authorization patterns, and validation requirements. Rules are universal unless marked project-specific where security patterns diverge.
 
@@ -6,7 +6,7 @@ This file defines security rules, authentication/authorization patterns, and val
 
 ## Authentication
 
-- Laravel Breeze + Inertia (Vue) — routes in `routes/auth.php`, controllers in `app/Http/Controllers/Auth/`, pages in `resources/js/pages/Auth/`.
+- Laravel Breeze + Inertia (Vue), routes in `routes/auth.php`, controllers in `app/Http/Controllers/Auth/`, pages in `resources/js/pages/Auth/`.
 - Session-based authentication.
 - Email verification required for application access (`verified` middleware on protected application routes).
 - Password confirmation for sensitive actions (`password.confirm` route).
@@ -32,7 +32,7 @@ This file defines security rules, authentication/authorization patterns, and val
 ### Role-Based (Spatie Permission)
 
 - `User` model uses `HasRoles` / `HasPermissions` (backed by `App\Contracts\Model\HasRolesContract` / `HasPermissionsContract`).
-- Enforce permissions server-side via middleware gates or `can:`/policies — never hide UI alone.
+- Enforce permissions server-side via middleware gates or `can:`/policies, never hide UI alone.
 - Audit role/permission changes (records via `spatie/laravel-activitylog`).
 
 ---
@@ -102,13 +102,13 @@ RateLimiter::for('uploads', fn (Request $request) => Limit::perMinute(10)->by($r
 
 ### CAPTCHA / anti-automation (when bots are a concern)
 
-- Add a honeypot field and/or rate limiting on public forms before applying CAPTCHA — CAPTCHA is a last resort, not a default.
+- Add a honeypot field and/or rate limiting on public forms before applying CAPTCHA: CAPTCHA is a last resort, not a default.
 
 ---
 
 ## File Upload Security
 
-- All uploads go through `spatie/laravel-medialibrary` on the model (conversions, validation) — **never** store raw uploaded paths manually.
+- All uploads go through `spatie/laravel-medialibrary` on the model (conversions, validation), **never** store raw uploaded paths manually.
 - Validate server-side in the RuledAction:
 
   ```php
@@ -121,7 +121,7 @@ RateLimiter::for('uploads', fn (Request $request) => Limit::perMinute(10)->by($r
   - `max:{kb}` size limit per entity (2 MB images, 10 MB documents are reasonable ceilings).
   - `dimensions:` when exact dimensions matter (e.g. avatars).
 - Store on private disks for sensitive documents; public disk only for non-sensitive public assets.
-- Never trust the client filename — MediaLibrary sanitizes; do not reconstruct paths from user input.
+- Never trust the client filename: MediaLibrary sanitizes; do not reconstruct paths from user input.
 - Reject empty uploads / oversized files before MediaLibrary processing (fail fast with `ValidationException`).
 
 ---
@@ -129,8 +129,8 @@ RateLimiter::for('uploads', fn (Request $request) => Limit::perMinute(10)->by($r
 ## CORS
 
 - Only enable cross-origin access when an authenticated cross-origin client actually exists (e.g. a separate frontend domain).
-- Configure in `config/cors.php`: restrict `allowed_origins`, `allowed_methods`, `allowed_headers` — do not use `*` for `allowed_origins` when credentials/cookies are involved.
-- Session-based auth uses cookies — `supports_credentials` must be `true` for cross-origin sessions to work; cross-origin then requires `withCredentials: true` in the client and CSRF token handling.
+- Configure in `config/cors.php`: restrict `allowed_origins`, `allowed_methods`, `allowed_headers`: do not use `*` for `allowed_origins` when credentials/cookies are involved.
+- Session-based auth uses cookies: `supports_credentials` must be `true` for cross-origin sessions to work; cross-origin then requires `withCredentials: true` in the client and CSRF token handling.
 - Inertia (same-origin) does NOT need CORS; never enable CORS just "in case".
 
 ---
@@ -153,7 +153,7 @@ protected $hidden = ['password', 'remember_token'];
 
 ### Media Uploads (Spatie MediaLibrary)
 
-- Handle user-uploaded files through `spatie/laravel-medialibrary` on the model (conversions, validation) — never store raw uploaded paths manually.
+- Handle user-uploaded files through `spatie/laravel-medialibrary` on the model (conversions, validation), never store raw uploaded paths manually.
 - Validate upload MIME/size server-side; sanitize filenames.
 
 ### Audit Trails (Spatie ActivityLog)
@@ -206,7 +206,7 @@ Used after logout and password changes.
 5. **ALWAYS** use `Rule::unique()` for unique validation (not raw SQL).
 6. **ALWAYS** use `Rule::exists()` for foreign key validation.
 7. **NEVER** expose sensitive data in responses.
-8. **NEVER** trust user input — always validate.
+8. **NEVER** trust user input, always validate.
 9. Use `constrained()` on foreign key migrations.
 10. **NEVER** commit secrets or API keys to the repository.
 11. **ALWAYS** whitelist upload MIME types and enforce a size limit server-side (see File Upload Security).
@@ -218,7 +218,7 @@ Used after logout and password changes.
 ## Prohibited in Committed Code
 
 The authoritative forbidden list is `11-forbidden-behavior.md` (single source of truth). The
-security-specific highlights below MUST NOT diverge from it — if a rule belongs in the master
+security-specific highlights below MUST NOT diverge from it: if a rule belongs in the master
 list, update it there, not here:
 
 - Using `dd()`, `dump()`, or `ray()` in committed code.

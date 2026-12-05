@@ -6,6 +6,42 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/), dan v
 mengikuti [Semantic Versioning](https://semver.org/). Versi diambil dari git tag
 (`composer.json` sengaja tidak memuat field `version` — versi ditentukan oleh tag).
 
+## [Unreleased]
+
+### Removed
+
+- WebUI (`ainstruct webui`): direktori `web/`, `src/Web/`, `WebuiCommand`,
+  `TemplateFileService`, test web, dan job CI `WebUI smoke test`.
+- `operator-memory/` beserta bootstrap, backup, restore, metrics, skill, dan job CI
+  terkait (`Template integrity`, `Bootstrap local-only`, `Backup/restore cycle`,
+  `Metrics local-only`).
+- Engine CLI `ainstruct` (`bin/`, `src/`, `tests/`, `composer.json`/`composer.lock`,
+  konfigurasi PHP tooling, dan `vendor/`) beserta seluruh subcommand distribusi,
+  template manager, init, status, reset, wipe, dan author. Repo kini hanya berisi
+  template, dokumen, dan quality gates; adopsi template dilakukan manual. Job CI
+  `PHP lint`, `Distribution smoke test`, dan `PHPUnit` ikut dihapus. Detektor
+  `ainstruct-detect.txt` pada setiap template juga dihapus.
+
+### Changed
+
+- `README.md`, `AGENTS.md`, `ARCHITECT-GUIDE.md`, dan `VISION.md` ditulis ulang ke
+  model dua lapisan tanpa engine CLI: adopsi manual oleh proyek konsumen, quality gates
+  tinggal health-check, markdownlint, shellcheck, dan `bash -n`.
+- Audit anti-slop pada seluruh teks repo: em dash pada prosa, heading, dan komentar
+  penanda diganti koma, titik dua, titik, atau tanda kurung; beberapa kalimat yang
+  menjadi comma splice diperbaiki. Isi kode snippet verbatim tidak diubah kecuali
+  komentar penanda `// BAD`. Pembuka `17-agent-discipline.md` dirapikan dari
+  negative parallelism dan buzzword.
+- Repo ditargetkan khusus opencode: dokumen authoring dan template menyebut opencode,
+  bukan AI coding agent generik. Dukungan varian tool lain dihapus dari README,
+  `AGENTS.md`, `ARCHITECT-GUIDE.md`, `VISION.md`, `.gitignore`, health-check, dan
+  template. Adopsi tetap manual: `ai-instructions.md` disalin sebagai `AGENTS.md`
+  beserta folder `ai-instructions/`.
+- Repo diganti nama menjadi `manifesting` (dari `AI-Instructions`): judul, badge,
+  path adopsi, logo, self-instruction agent, dan referensi template diselaraskan.
+  `README.md` ditata ulang menjadi bagian isi repository, cara kerja, adopsi,
+  komponen sistem, pembuatan set instruksi, klausa wajib, aturan repo, dan status.
+
 ## [0.4.0] - 2026-09-22
 
 ### Added
@@ -16,7 +52,7 @@ mengikuti [Semantic Versioning](https://semver.org/). Versi diambil dari git tag
   sesi. Proses di-spawn terdetach (`escapeshellarg`, tanpa shell bebas).
   WebUI tetap bind `127.0.0.1` (tidak berubah); template built-in
   terproteksi; webui tidak menjalankan distribusi. Enam endpoint API v1
-  terdokumentasi di `web/README.md`.
+  terdokumentasi di README WebUI (dihapus pada [Unreleased]).
 - Streaming output via **SSE** (Server-Sent Events): endpoint
   `GET /api/opencode/sessions/{id}/stream` menyajikan `text/event-stream`
   (SSE chunk + done event + headers). Frontend memakai `EventSource` sehingga
@@ -52,7 +88,7 @@ mengikuti [Semantic Versioning](https://semver.org/). Versi diambil dari git tag
   kebenaran identik. PHP bawaan `php -S` tanpa dependency runtime tambahan;
   default bind `127.0.0.1` dengan guard origin lokal; built-in hanya bisa dibaca;
   operasi destruktif butuh konfirmasi `force: true`; path traversal dan symlink
-  keluar ditolak. Ringkasan API di `web/README.md`.
+  keluar ditolak. Ringkasan API di README WebUI (dihapus pada [Unreleased]).
 - `template create --from <sumber>` dan `template update --from <sumber>` untuk
   mengimpor template dari sumber git (URL `https`/`ssh` atau jalur repo lokal).
   Sumber dicatat ke `ainstruct.source` di dalam template; `template update` tanpa

@@ -1,4 +1,4 @@
-# GOVERNANCE — Priority, Conflict Resolution, Rule Scope
+# GOVERNANCE: Priority, Conflict Resolution, Rule Scope
 
 This file defines how rules are prioritized, how conflicts are resolved, and how rule scope is determined.
 
@@ -8,17 +8,17 @@ This file defines how rules are prioritized, how conflicts are resolved, and how
 
 When conflicts arise between instructions, resolve by this priority (highest first):
 
-1. **Explicit user instruction** — overrides everything below
-2. **Existing canonical project code** — the codebase IS the authority
+1. **Explicit user instruction**: overrides everything below
+2. **Existing canonical project code**: the codebase IS the authority
 3. **Project-specific mandatory rules** (invariants, MUST-level rules)
 4. **Global engineering rules** (MUST, REQUIRED)
 5. **Project conventions** (SHOULD)
-6. **Template conventions** (vanilla-php canonical decisions — stack, whitelist, OOP architecture)
-7. **Generic best practices** — only when project is silent
-8. **AI default behavior** — last resort
+6. **Template conventions** (vanilla-php canonical decisions, stack, whitelist, OOP architecture)
+7. **Generic best practices**, only when project is silent
+8. **AI default behavior**: last resort
 
 **Build specification:** `MASTER_BUILD_SPECIFICATION.md` at the project root is the authoritative
-project definition (LEVEL 2 — project-specific mandatory). It overrides all template, global,
+project definition (LEVEL 2, project-specific mandatory). It overrides all template, global,
 and best-practice rules below it, and can itself only be overridden by an explicit user
 instruction (LEVEL 1). If the file does not exist, create it via detailed operator Q&A before
 any code (see root `ai-instructions.md`, section 12).
@@ -51,7 +51,7 @@ Apply to all projects using this instruction system. Examples:
 ### TEMPLATE Rules
 
 Apply to every project that uses the **vanilla-php** template. These are **canonical template
-decisions** — deliberate architectural choices, NOT evidence from any specific repository. They
+decisions**: deliberate architectural choices, NOT evidence from any specific repository. They
 stand until a project overrides them explicitly in `MASTER_BUILD_SPECIFICATION.md` or via a
 project-specific module. Examples:
 
@@ -185,5 +185,5 @@ reference shape to copy until the project's own code establishes a different pre
 
 When a project's repository already contains a real implementation of a pattern, the repository
 becomes the highest evidence source (item 2). Do not claim a template snippet is "verbatim from
-the repo" — it is the declared template form. The distinction matters for honest verification
+the repo": it is the declared template form. The distinction matters for honest verification
 (`17-agent-discipline.md`).

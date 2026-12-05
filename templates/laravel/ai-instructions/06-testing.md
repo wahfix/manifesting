@@ -1,4 +1,4 @@
-# TESTING — Strategy, Patterns, Conventions
+# TESTING: Strategy, Patterns, Conventions
 
 This file defines testing conventions for PHPUnit/Laravel-based projects. Apply them where the technology matches.
 
@@ -9,7 +9,7 @@ This file defines testing conventions for PHPUnit/Laravel-based projects. Apply 
 - **PHPUnit** with Laravel test helpers.
 - **SQLite in-memory** database for all tests.
 - **Test suites:** `Unit` and `Feature` (defined in `phpunit.xml`).
-- **Runner:** use `php artisan test` (Pest-less, standard Laravel runner) — not `./vendor/bin/phpunit` (it skips Laravel bootstrap). Filter with `--filter=TestName`, group with `--testsuite=Unit|Feature`.
+- **Runner:** use `php artisan test` (Pest-less, standard Laravel runner), not `./vendor/bin/phpunit` (it skips Laravel bootstrap). Filter with `--filter=TestName`, group with `--testsuite=Unit|Feature`.
 
 ---
 
@@ -30,7 +30,7 @@ class SomeTest extends TestCase
 }
 ```
 
-Method names are descriptive snake_case. All of these occur in the codebase — pick the pattern used by the neighbouring test file:
+Method names are descriptive snake_case. All of these occur in the codebase, pick the pattern used by the neighbouring test file:
 
 ```php
 #[Test]
@@ -41,7 +41,7 @@ public function it_creates_a_group_with_valid_data(): void // unit behavior
 public function test_throws_validation_exception_for_invalid_data(): void // unit behavior
 ```
 
-**Do not use PHPDoc `@test` annotations and do not rely on the bare `test_` prefix alone** — `#[Test]` (PascalCase attribute class) is the canonical marker. Never write a test method that claims `it_` intent while skipping the attribute.
+**Do not use PHPDoc `@test` annotations and do not rely on the bare `test_` prefix alone**: `#[Test]` (PascalCase attribute class) is the canonical marker. Never write a test method that claims `it_` intent while skipping the attribute.
 
 ---
 
@@ -144,7 +144,7 @@ $group = Group::create([
 - Use `$this->mock()` for Laravel container mocking.
 - Use Mockery for manual mocking.
 - Mock at Repository layer for Unit tests.
-- **DO NOT mock in Feature tests** — use the real database with `RefreshDatabase`.
+- **DO NOT mock in Feature tests**: use the real database with `RefreshDatabase`.
 
 ---
 
@@ -224,7 +224,7 @@ class CreateGroupActionTest extends TestCase
 }
 ```
 
-> Actions are invoked with `->handle($payload)`. The legacy `$action->execute($data)` form is a **broken reference to a non-existent method** — never use it (see `12-project-specific/canonical-snippets.md` §9).
+> Actions are invoked with `->handle($payload)`. The legacy `$action->execute($data)` form is a **broken reference to a non-existent method**; never use it (see `12-project-specific/canonical-snippets.md` §9).
 
 ---
 
@@ -293,7 +293,7 @@ $this->expectExceptionMessage('Expected string groupKey');
 
 ### Notifications
 
-Use `Notification::fake()` — assert the notification was sent, then inspect its content (without actually dispatching mail/database drivers):
+Use `Notification::fake()`, assert the notification was sent, then inspect its content (without actually dispatching mail/database drivers):
 
 ```php
 use Illuminate\Support\Facades\Notification;
@@ -312,7 +312,7 @@ Notification::assertNothingSent();
 
 ### Events
 
-Use `Event::fake()` + `assertDispatched` only when the event's listener would touch external systems. Prefer **real listeners** (integration) for local listeners — faking hides wiring bugs:
+Use `Event::fake()` + `assertDispatched` only when the event's listener would touch external systems. Prefer **real listeners** (integration) for local listeners, faking hides wiring bugs:
 
 ```php
 use Illuminate\Support\Facades\Event;
@@ -325,7 +325,7 @@ Event::assertNotDispatched(ArticleUnpublished::class);
 
 ### Queued Jobs
 
-Use `Queue::fake()` — assert a job is pushed, and its payload, without running it:
+Use `Queue::fake()`, assert a job is pushed, and its payload, without running it:
 
 ```php
 use Illuminate\Support\Facades\Queue;
@@ -350,14 +350,14 @@ Use `Mail::fake()` for mail-specific assertions (`assertSent`, `assertQueued`). 
 - Feature tests cover each route: `index` (assert view + response), `store` (assert database row via `assertDatabaseHas`), `update`, `destroy`.
 - Guard clauses (e.g. `EnsureSystemGroupExistsAction` throwing for non-string group key) get a unit test asserting `expectException` + `expectExceptionMessage`.
 - Authorization: test guest redirect to login and forbidden access for unauthorized roles where policies exist.
-- Do NOT chase percentage targets — meaningful behavior tests matter; a passing suite with no broken references beats a green percentage.
+- Do NOT chase percentage targets: meaningful behavior tests matter; a passing suite with no broken references beats a green percentage.
 - Use `--filter` to run only touched tests during development; full suite is for pre-PR/CI validation.
 
 ---
 
 ## Broken Test Patterns (Never Reproduce)
 
-- ❌ Calling `$action->execute($data)` — the method does not exist (`handle()` is the only invocation API; see `11-forbidden-behavior.md`).
-- ❌ Mocking repositories in Feature tests — feature tests use the real DB with `RefreshDatabase`.
+- ❌ Calling `$action->execute($data)`: the method does not exist (`handle()` is the only invocation API; see `11-forbidden-behavior.md`).
+- ❌ Mocking repositories in Feature tests: feature tests use the real DB with `RefreshDatabase`.
 - ❌ `refreshApplication()` loops / `:void` omitted return types on tests.
 - ❌ PHPDoc `@test` / bare `test_` prefix without `#[Test]` attribute.

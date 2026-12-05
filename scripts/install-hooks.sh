@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# install-hooks.sh — activate local git hooks for this repository.
+# install-hooks.sh: activate local git hooks for this repository.
 # Sets {core.hooksPath} to .githooks so pre-commit runs health-check +
 # markdown lint before every commit (scoped to this working tree).
 

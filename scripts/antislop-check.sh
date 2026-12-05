@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 #
-# antislop-check.sh — Anti-AI-slop pattern gate untuk dokumen authoring repo ini.
+# antislop-check.sh: Anti-AI-slop pattern gate untuk dokumen authoring repo ini.
 #
 # Menscan seluruh .md ter-track (root + <Framework>/) terhadap pola marketing /
-# AI-slop dari skill antislop (upstream miqdadbadjuber/anti-slop, MIT) — khususnya
+# AI-slop dari skill antislop (upstream miqdadbadjuber/anti-slop, MIT): khususnya
 # "Empty AI Vocabulary" (unlock, elevate, empower, delve, showcase, testament,
 # game-changer, next-level, seamless, cutting-edge, revolutionary) dan klaim tanpa
 # bukti. Tujuan: output authoring repo ini dibersihkan dari "nuansa AI-slop" dengan
@@ -11,8 +11,8 @@
 #
 # Konten vendor dan deskripsi filter DIKECUALIKAN, karena mereka adalah sumber/
 # pembahasan pola, bukan output authoring:
-#   - `.opencode/`            — skill anti-slop untuk agent repo ini (self-use)
-#   - `<Framework>/opencode/` — skill anti-slop dalam template (vendor)
+#   - `.opencode/`            : skill anti-slop untuk agent repo ini (self-use)
+#   - `<Framework>/opencode/` : skill anti-slop dalam template (vendor)
 #
 # Usage: scripts/antislop-check.sh [--quiet]
 # Exit code 0 = bersih; non-zero = pola AI-slop ditemukan.
@@ -82,7 +82,7 @@ for f in "${md_files[@]}"; do
 done
 
 if [[ $FAILED -gt 0 ]]; then
-  printf 'antislop-check: %d pola AI-slop ditemukan (dari %d file di-scan) — muat skill antislop lalu perbaiki, jangan di-allowlist diam-diam.\n' \
+  printf 'antislop-check: %d pola AI-slop ditemukan (dari %d file di-scan): muat skill antislop lalu perbaiki, jangan di-allowlist diam-diam.\n' \
     "$FAILED" "$FILES_SCANNED" >&2
   exit 1
 fi

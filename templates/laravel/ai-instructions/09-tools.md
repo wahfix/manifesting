@@ -1,4 +1,4 @@
-# TOOLS — Usage of Terminal, Search, Linters, Tests
+# TOOLS: Usage of Terminal, Search, Linters, Tests
 
 This file defines how the agent should use tools: terminal, search, filesystem, linters, formatters, tests, static analysis, and external tools.
 
@@ -17,7 +17,7 @@ This file defines how the agent should use tools: terminal, search, filesystem, 
 
 - **Explain modifying commands first** before running them (git operations, installs, etc.).
 - Use **non-interactive** versions of commands when available (`npm init -y` instead of `npm init`).
-- Avoid commands likely to require user interaction (e.g., `git rebase -i`) — they may hang.
+- Avoid commands likely to require user interaction (e.g., `git rebase -i`): they may hang.
 - **External processes/dev servers:** Do not run external development servers. Run them in a separate terminal and ask the user to provide relevant data (logs, errors).
 
 ---
@@ -33,7 +33,7 @@ This file defines how the agent should use tools: terminal, search, filesystem, 
 ## Parallelism
 
 - Execute multiple independent tool calls in parallel when feasible (e.g., searching the codebase).
-- Do not run dependent commands in parallel — chain them sequentially.
+- Do not run dependent commands in parallel: chain them sequentially.
 
 ---
 
@@ -53,7 +53,7 @@ This file defines how the agent should use tools: terminal, search, filesystem, 
   - `bun run lint` (ESLint + fix)
   - `bun run format` / `bun run format:check` (Prettier)
   - `bunx vue-tsc --noEmit` (optional type check)
-- These commands are what CI (`lint` workflow) runs — keep them green locally.
+- These commands are what CI (`lint` workflow) runs: keep them green locally.
 
 ---
 
@@ -75,18 +75,18 @@ composer dev                     # Laravel dev assets (see script definition)
 ./vendor/bin/pint --test         # style check only
 ```
 
-**Rule:** When a dev server / long-running process is needed (`composer dev`, `php artisan serve`, `bun run dev`), do NOT start it in the agent session — run in a separate terminal and ask the user for logs (see Background & Interactive Processes).
+**Rule:** When a dev server / long-running process is needed (`composer dev`, `php artisan serve`, `bun run dev`), do NOT start it in the agent session: run in a separate terminal and ask the user for logs (see Background & Interactive Processes).
 
 ---
 
 ## Debugging & Diagnostics
 
-- Use **Laravel Debugbar** / **Telescope** local-first for query/N+1 inspection — do not ship debug output.
+- Use **Laravel Debugbar** / **Telescope** local-first for query/N+1 inspection: do not ship debug output.
 - Diagnose a running app by asking the user for logs rather than starting the dev server.
 - Common diagnostics:
-  - `php artisan route:list --path={path}` — verify route naming/prefix before editing routes.
-  - `php artisan migrate:status` — verify migration order before/after edits.
-  - `php artisan tinker` (interactive) — introspection snippets; prefer shell one-liners instead:
+  - `php artisan route:list --path={path}`: verify route naming/prefix before editing routes.
+  - `php artisan migrate:status`: verify migration order before/after edits.
+  - `php artisan tinker` (interactive), introspection snippets; prefer shell one-liners instead:
 
     ```bash
     php artisan tinker --execute="\App\Models\User::first()?->toArray()"
@@ -98,8 +98,8 @@ composer dev                     # Laravel dev assets (see script definition)
 
 ## Broken/Interactive Tools (avoid)
 
-- Do NOT run `git rebase -i`, `npm init` (interactive), or any command that prompts mid-run — they hang the session.
-- Do NOT run long-running dev servers (`composer dev`, `composer dev:ssr`, `php artisan serve`, `bun run dev`, `vite`) — see Background & Interactive Processes.
+- Do NOT run `git rebase -i`, `npm init` (interactive), or any command that prompts mid-run: they hang the session.
+- Do NOT run long-running dev servers (`composer dev`, `composer dev:ssr`, `php artisan serve`, `bun run dev`, `vite`), see Background & Interactive Processes.
 - Never add dependencies just to solve a task; check the codebase and `composer.json` / `package.json` first (analogue-first, `03-architecture.md`).
 
 ---
@@ -108,7 +108,7 @@ composer dev                     # Laravel dev assets (see script definition)
 
 - **Prefer `bun`** for all JavaScript-related tasks (install, dev, lint, format).
 - Use `npm` as a fallback if `bun` is unavailable.
-- Never mix package managers within a project — pick one and stay consistent.
+- Never mix package managers within a project: pick one and stay consistent.
 
 ---
 
@@ -121,7 +121,7 @@ composer dev                     # Laravel dev assets (see script definition)
   ```
 
 - Fix all issues found. Do not proceed while static analysis errors remain.
-- The `tests`/`lint` CI workflows re-run these checks on `develop`/`main` — local parity is required.
+- The `tests`/`lint` CI workflows re-run these checks on `develop`/`main`: local parity is required.
 
 ---
 

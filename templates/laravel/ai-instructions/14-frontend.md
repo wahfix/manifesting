@@ -1,4 +1,4 @@
-# FRONTEND — Vue 3, TypeScript, Inertia, Tailwind
+# FRONTEND: Vue 3, TypeScript, Inertia, Tailwind
 
 This file defines frontend conventions for the Vue 3 + TypeScript + Inertia.js stack used in this project. It consolidates frontend rules from `03-architecture.md` and `04-coding-standards.md` into a single reference.
 
@@ -11,12 +11,12 @@ This file defines frontend conventions for the Vue 3 + TypeScript + Inertia.js s
 
 ## Stack (Binding)
 
-- **Inertia.js v2 + Vue 3 + TypeScript** — Composition API only (`<script setup lang="ts">`).
-- **Tailwind CSS v4** — utility-first, config via `resources/css/app.css` (no `tailwind.config.*`).
+- **Inertia.js v2 + Vue 3 + TypeScript**: Composition API only (`<script setup lang="ts">`).
+- **Tailwind CSS v4**: utility-first, config via `resources/css/app.css` (no `tailwind.config.*`).
 - **shadcn-vue** primitives in `resources/js/components/ui/` + `lucide-vue-next` icons.
 - **ziggy-js** for client-side route resolution (`route('route.name')`).
 - **Vite 6** as build tool (build + SSR).
-- **bun** for JS tasks (lint, format, build); `npm` as fallback — never mix within a project.
+- **bun** for JS tasks (lint, format, build); `npm` as fallback, never mix within a project.
 
 ---
 
@@ -41,9 +41,9 @@ resources/js/
 **Rules:**
 
 - Pages MUST mirror the URI path from `resources/js/pages/`.
-- Components MUST be in the correct contextual directory — do not invent new folders without an analogue.
+- Components MUST be in the correct contextual directory: do not invent new folders without an analogue.
 - Shared layout/components live in `resources/js/components/`.
-- shadcn-vue primitives live in `resources/js/components/ui/` — do not hand-roll equivalents.
+- shadcn-vue primitives live in `resources/js/components/ui/`: do not hand-roll equivalents.
 
 ---
 
@@ -121,8 +121,8 @@ const breadcrumbs: BreadcrumbItem[] = [
 
 ### Script Setup Rules
 
-- Use `<script setup lang="ts">` — Composition API only. **NO Options API.**
-- Use `defineProps<Props>()` with a typed interface — never untyped props.
+- Use `<script setup lang="ts">`: Composition API only. **NO Options API.**
+- Use `defineProps<Props>()` with a typed interface, never untyped props.
 - Use `defineEmits<{ (e: 'name', value: Type): void }>()` for events.
 - Use `defineModel()` for `v-model` on writable props (Vue 3.4+).
 - No unused variables or imports.
@@ -146,7 +146,7 @@ interface Props {
 ```
 
 - Avoid `any` where possible; use `unknown` and narrow when the shape is uncertain.
-- Map backend payload shapes explicitly — do not rely on implicit/global types for Inertia page props.
+- Map backend payload shapes explicitly: do not rely on implicit/global types for Inertia page props.
 
 ### Compiler Strictness
 
@@ -181,12 +181,12 @@ const save = () => {
 
 ### Form Rules
 
-- Use `useForm` for all Inertia data submissions against Laravel endpoints — not raw `fetch`/`axios`.
+- Use `useForm` for all Inertia data submissions against Laravel endpoints, not raw `fetch`/`axios`.
 - Submit via `form.post` / `form.put` / `form.patch` / `form.delete` to route names.
 - Display validation errors via `form.errors` (populated from `ValidationException` JSON).
 - Track pending state via `form.processing` to disable buttons.
 - Use `form.reset()` / `form.clearErrors()` where the flow needs them.
-- Validation lives server-side (RuledActions) — the frontend does NOT define authoritative rules, only UX hints.
+- Validation lives server-side (RuledActions); the frontend does NOT define authoritative rules, only UX hints.
 
 ```vue
 <Input
@@ -215,7 +215,7 @@ const save = () => {
 ## Routing & Navigation
 
 - Resolve routes client-side with **ziggy-js**: `route('route.name', params?)`.
-- Never hardcode URLs as strings in navigation — use route names (they survive route changes).
+- Never hardcode URLs as strings in navigation: use route names (they survive route changes).
 - Linking internal pages: `<Link :href="route('…')">` from `@inertiajs/vue3`.
 - Page components are named by their path from `resources/js/pages/` (e.g., `Web/Articles/Index`).
 - The backend renders pages via `Inertia::render('FilePath/Name', props)`; the frontend receives props from the controller/action.
@@ -248,7 +248,7 @@ const buttonClasses = cn('inline-flex items-center', props.variant === 'outline'
 
 - Reusable orchestration logic lives in composables (`resources/js/composables/` or `resources/js/lib/`).
 - Composable naming: `use{Feature}` (e.g., `useSidebar`, `useArticleForm`).
-- Keep composables focused — do not create generic `useHelpers` with unrelated functions.
+- Keep composables focused: do not create generic `useHelpers` with unrelated functions.
 - Utility helpers (formatting dates, currency, `cn()`) live in `resources/js/lib/`.
 
 **Create a composable when:**
@@ -268,7 +268,7 @@ const buttonClasses = cn('inline-flex items-center', props.variant === 'outline'
 - Mock/fake the Inertia layer in component tests where needed (`createInertiaApp` test helper).
 - Test pages/components with `@vue/test-utils` + `vitest` for component logic and interactions.
 - Use `mount` for component behavior; shallow-render where the component is only a pass-through.
-- Assert against route names (ziggy) — do not assert raw URLs.
+- Assert against route names (ziggy), do not assert raw URLs.
 - Tailwind/shadcn-vue markup is covered by visual review + `bun run lint` (ESLint), not by unit tests.
 
 ---

@@ -1,4 +1,4 @@
-# ARCHITECTURE — Patterns, Layers, Boundaries
+# ARCHITECTURE: Patterns, Layers, Boundaries
 
 This file defines the architectural patterns, layer responsibilities, and dependency rules of the LingSID project. The stack is Laravel 12 + PHP 8.2 with Inertia.js v2, Vue 3, TypeScript, and Tailwind CSS v4.
 
@@ -9,16 +9,16 @@ This file defines the architectural patterns, layer responsibilities, and depend
 ```
 HTTP Request
     ↓
-Controller (thin — HTTP handling only)
+Controller (thin, HTTP handling only)
     ↓
 Action (business logic orchestration + validation)
     ↓
-Repository (data access — Eloquent ORM)
+Repository (data access, Eloquent ORM)
     ↓
 Model (Eloquent relationships, casts, fillable)
 ```
 
-A **Service layer is equally legitimate and equally important as Actions** — it is simply not yet
+A **Service layer is equally legitimate and equally important as Actions**: it is simply not yet
 implemented in the reference codebase. See the **Service Layer** section below; introducing one
 is allowed whenever it is genuinely warranted.
 
@@ -26,9 +26,9 @@ is allowed whenever it is genuinely warranted.
 
 - **Responsibility:** Handle HTTP requests, delegate to Actions, return responses.
 - **Rules:**
-  - Controllers MUST be thin — no business logic.
+  - Controllers MUST be thin, no business logic.
   - Controllers CAN handle authentication and authorization.
-  - Controllers MUST NOT validate business data inline — validation lives in RuledActions (FormRequests only for `Auth/` and `Settings/` flows).
+  - Controllers MUST NOT validate business data inline: validation lives in RuledActions (FormRequests only for `Auth/` and `Settings/` flows).
   - Controllers MUST NOT access Eloquent directly.
   - Controllers MUST NOT call Repositories directly (only via Actions).
   - Use constructor injection for the Actions a controller needs (canonical for controllers using several actions); method injection is acceptable for one-off actions. Match the style of the controller file being edited.
@@ -39,10 +39,10 @@ is allowed whenever it is genuinely warranted.
 
 - **Responsibility:** Orchestrate business logic, validate input, coordinate between Repositories.
 - **Rules:**
-  - Actions orchestrate — they call Repositories and other Actions.
+  - Actions orchestrate: they call Repositories and other Actions.
   - Actions MUST NOT handle authentication/authorization.
   - Actions with validation implement `RuledActionContract` and define `rules(array $payload): array`.
-  - Actions return Models, collections, or primitives — never responses.
+  - Actions return Models, collections, or primitives, never responses.
   - Actions inject Repositories via constructor.
   - Actions live under `app/Actions/{Context}/…` and extend `App\Abstractions\Actions\Action` (or `IndexAction` for list actions).
   - Ruled actions receive validated data as the second `handler($payload, $validatedPayload)` argument; plain actions receive only `$payload`.
@@ -50,7 +50,7 @@ is allowed whenever it is genuinely warranted.
 
 ### Repository Layer
 
-- **Responsibility:** Data access only — query Eloquent, return models/collections.
+- **Responsibility:** Data access only. Query Eloquent, return models/collections.
 - **Rules:**
   - Repositories are the ONLY layer that talks to Eloquent.
   - Extend `App\Abstractions\Repository\ModelRepository` for standard CRUD.
@@ -68,7 +68,7 @@ is allowed whenever it is genuinely warranted.
 
 ---
 
-## Service Layer (optional — equally valid as Actions)
+## Service Layer (optional, equally valid as Actions)
 
 **The reference codebase has NOT yet introduced a Service layer.** This is its **current
 state**, not a prohibition: a Service layer is a first-class Laravel layer, **as important
@@ -80,11 +80,11 @@ as Actions**, and MAY be introduced whenever it is genuinely warranted.
 - **Naming & placement:** name it for its domain (`ArticleService`, `ResidentService`), put
   it in the matching context directory (`app/Services/{Context}/…`). NEVER create a generic
   `Service.php` / `Helper.php` / `Utils.php`.
-- **Rules (same as Actions):** constructor injection; thin — no Eloquent directly (delegate
+- **Rules (same as Actions):** constructor injection; thin, no Eloquent directly (delegate
   to Repositories); no business logic in Controllers; never call Eloquent from the
   presentation layer.
 - **Dependency direction:** a Service MAY call Repositories, other Services, and Actions.
-  Controllers MAY delegate to Services instead of Actions — Services and Actions are peer
+  Controllers MAY delegate to Services instead of Actions: Services and Actions are peer
   layers.
 - **Data passing:** arrays/Models by default; DTOs MAY be introduced when they add clarity
   for Service payloads.
@@ -94,7 +94,7 @@ as Actions**, and MAY be introduced whenever it is genuinely warranted.
 
 ## File Structure (Action / Repository / Service)
 
-All application layers follow **context-based organization** — mirror domain context, not
+All application layers follow **context-based organization**: mirror domain context, not
 technical type-first:
 
 ```
@@ -102,7 +102,7 @@ app/
 ├── Actions/{Context}/…          ← use-case orchestration (default for single-concern logic)
 ├── Services/{Context}/…         ← cross-cutting / shared domain logic (opt-in)
 ├── Repositories/{Context}/…     ← Eloquent data access (the ONLY layer that queries Eloquent)
-├── Models/{Context}/…           ← Eloquent models (structure only — no business logic)
+├── Models/{Context}/…           ← Eloquent models (structure only, no business logic)
 ├── Http/Controllers/{Context}/… ← thin HTTP handlers (delegate, respond)
 └── Http/Requests/{Context}/…    ← FormRequests (only Auth/ and Settings/ flows)
 ```
@@ -114,10 +114,10 @@ Real contexts: `Sid` (village data), `Web` (public content), `Dashboard`, `Setti
 
 **Composition rules:**
 
-- A Service MAY call Repositories, other Services, and Actions — it typically composes
+- A Service MAY call Repositories, other Services, and Actions: it typically composes
   several services/actions/repositories for one cohesive workflow.
 - An Action stays single-concern (one use case) and calls Repositories (and other Actions).
-- A Repository is always the bottom application layer for data — Services and Actions both
+- A Repository is always the bottom application layer for data: Services and Actions both
   delegate Eloquent to Repositories.
 - Controllers delegate to either an Action or a Service (never to a Repository directly).
 
@@ -128,7 +128,7 @@ Real contexts: `Sid` (village data), `Web` (public content), `Dashboard`, `Setti
 | Layer | Location | Purpose |
 |-------|----------|---------|
 | Abstractions | `app/Abstractions/` | Base `Action`, `IndexAction`, `ModelRepository`, reusable model traits (`HasGroups`, `HasMetadata`) |
-| Contracts | `app/Contracts/` | `Action/RuledActionContract` (`rules(array $payload): array`), `Action/InvokeableActionContract` (`__invoke(array $payload)` — unused), `Repository/RepositoryContract`, `Repository/ModelRepositoryContract`, `Model/Has*Contract` interfaces |
+| Contracts | `app/Contracts/` | `Action/RuledActionContract` (`rules(array $payload): array`), `Action/InvokeableActionContract` (`__invoke(array $payload)`, unused), `Repository/RepositoryContract`, `Repository/ModelRepositoryContract`, `Model/Has*Contract` interfaces |
 | Enums | `app/Enums/System/` | String-backed PHP enums for system constants (`GroupEnum`) |
 | Exceptions | `app/Exceptions/Model/Group/` | Domain exceptions (`CircularMembershipException`, `SystemGroupImmutableException`) |
 | Middleware | `app/Http/Middleware/` | `HandleAppearance`, `HandleInertiaRequests`, `ShareDashboardData`, `ShareWebData` |
@@ -247,9 +247,9 @@ Frontend conventions:
 
 The project uses a polymorphic taxonomy system:
 
-- **Groups** — categorized systems constants defined by `App\Enums\System\GroupEnum` (e.g. `CONTENT_ARTICLE_CATEGORY`, `RESIDENT_RELIGION`). Models opt in via `App\Abstractions\Traits\Model\HasGroups`.
-- **Terms** — user-managed taxonomy values (e.g. an article category, a resident religion) attachable to models.
-- **Metadata** — key/value metadata attachable via `App\Abstractions\Traits\Model\HasMetadata`.
+- **Groups**: categorized systems constants defined by `App\Enums\System\GroupEnum` (e.g. `CONTENT_ARTICLE_CATEGORY`, `RESIDENT_RELIGION`). Models opt in via `App\Abstractions\Traits\Model\HasGroups`.
+- **Terms**: user-managed taxonomy values (e.g. an article category, a resident religion) attachable to models.
+- **Metadata**: key/value metadata attachable via `App\Abstractions\Traits\Model\HasMetadata`.
 - Pivot tables: `model_has_groups`, `model_has_terms`, `model_has_metadata`.
 - Companion contracts in `App\Contracts\Model\` (`HasGroupsContract`, `HasMetadataContract`, …).
 
@@ -263,11 +263,11 @@ Do not hardcode group behavior in controllers/actions; use `GroupEnum` cases and
 
 **Invocation protocol (MUST):**
 
-- `$action->handle($request->all())` — ruled action: single array payload, validated inside the action.
-- `$action->handle(['id' => $id])` — delete/update by id inside the payload array.
-- `$action->handle(['resident' => $resident] + $request->all())` — model-aware rules (e.g. `Rule::unique(...)->ignore($payload['resident']->id)`).
-- `$action->handle()` — non-ruled list/dashboard actions.
-- `$action->handle($model)` — only a **non-ruled** action may receive a Model payload.
+- `$action->handle($request->all())`, ruled action: single array payload, validated inside the action.
+- `$action->handle(['id' => $id])`: delete/update by id inside the payload array.
+- `$action->handle(['resident' => $resident] + $request->all())`: model-aware rules (e.g. `Rule::unique(...)->ignore($payload['resident']->id)`).
+- `$action->handle()`: non-ruled list/dashboard actions.
+- `$action->handle($model)`, only a **non-ruled** action may receive a Model payload.
 - **Never** pass a second argument to `handle()` (it is ignored) and **never** call `execute()` (no such method exists).
 
 Follow the bank's `// BAD` vs canonical replacement table rather than inventing invocation styles.
@@ -280,7 +280,7 @@ Follow the bank's `// BAD` vs canonical replacement table rather than inventing 
 
 - Use the existing base `Action` / `IndexAction` classes for business logic.
 - Use a domain **Service** layer when a use case spans multiple Actions/aggregates or is
-  shared across contexts — it is equally valid as Actions and is simply not yet present in
+  shared across contexts: it is equally valid as Actions and is simply not yet present in
   the reference codebase (see Service Layer above).
 - Copy canonical snippets verbatim from `12-project-specific/canonical-snippets.md`, changing only identifiers/values.
 - Use the existing `ModelRepository` base for data access.
@@ -292,7 +292,7 @@ Follow the bank's `// BAD` vs canonical replacement table rather than inventing 
 
 **DON'T:**
 
-- Create generic catch-all classes (`Service.php`, `Helper.php`, `Utils.php`) — a Service
+- Create generic catch-all classes (`Service.php`, `Helper.php`, `Utils.php`). A Service
   MUST be domain-named and serve a concrete reused concern.
 - Introduce Services or DTOs gratuitously (without a cross-cutting/reused need).
 - Add unnecessary layers of abstraction.
@@ -305,13 +305,13 @@ Follow the bank's `// BAD` vs canonical replacement table rather than inventing 
 
 Key binding decisions for LingSID:
 
-1. **Action Pattern as Primary Business Logic Layer** — In LingSID, business logic lives in Actions. Action is not the only legitimate layer: the Service layer is equally important and MAY be added where warranted (cross-cutting/reused logic).
-2. **Repository for All Eloquent Access** — Only the Repository layer interacts with Eloquent ORM.
-3. **Services/DTOs allowed when warranted** — LingSID currently passes data as arrays/Models and has not yet introduced Services; a domain Service layer (and DTOs when they add clarity) is legitimate and permitted.
-4. **Validation in Actions** — RuledActions validate via `rules(array $payload)`; FormRequests only for Auth/Settings.
-5. **Context-Based Directory Organization** — Code organized by domain context (`Sid`, `Web`, `Dashboard`, `Settings`, `Auth`, `System`).
-6. **Feature Stops at Action Layer** — Unless explicitly asked, do not create Controllers or Frontend components.
-7. **Integer IDs** — Auto-incrementing integer primary keys.
-8. **Auto-Resolution Over Manual Binding** — Prefer Laravel container auto-resolution.
-9. **Polymorphic Taxonomy** — Groups/Terms/Metadata via traits + `GroupEnum`; never hardcode domain classifications.
-10. **Frontend Mirrors Backend** — Inertia pages mirror URI; Ziggy for routes; shadcn-vue `ui/` components for primitives.
+1. **Action Pattern as Primary Business Logic Layer**. In LingSID, business logic lives in Actions. Action is not the only legitimate layer: the Service layer is equally important and MAY be added where warranted (cross-cutting/reused logic).
+2. **Repository for All Eloquent Access**. Only the Repository layer interacts with Eloquent ORM.
+3. **Services/DTOs allowed when warranted**: LingSID currently passes data as arrays/Models and has not yet introduced Services; a domain Service layer (and DTOs when they add clarity) is legitimate and permitted.
+4. **Validation in Actions**: RuledActions validate via `rules(array $payload)`; FormRequests only for Auth/Settings.
+5. **Context-Based Directory Organization**: Code organized by domain context (`Sid`, `Web`, `Dashboard`, `Settings`, `Auth`, `System`).
+6. **Feature Stops at Action Layer**: Unless explicitly asked, do not create Controllers or Frontend components.
+7. **Integer IDs**: Auto-incrementing integer primary keys.
+8. **Auto-Resolution Over Manual Binding**: Prefer Laravel container auto-resolution.
+9. **Polymorphic Taxonomy**: Groups/Terms/Metadata via traits + `GroupEnum`; never hardcode domain classifications.
+10. **Frontend Mirrors Backend**: Inertia pages mirror URI; Ziggy for routes; shadcn-vue `ui/` components for primitives.

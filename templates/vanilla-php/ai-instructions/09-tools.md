@@ -1,4 +1,4 @@
-# TOOLS — Usage of Terminal, Search, Linters, Tests
+# TOOLS: Usage of Terminal, Search, Linters, Tests
 
 This file defines how the agent should use tools: terminal, search, filesystem, linters,
 formatters, tests, static analysis, and external tools.
@@ -12,7 +12,7 @@ formatters, tests, static analysis, and external tools.
    Repositories, Contracts), thoroughly search the existing codebase for similar or suitable
    implementations.
 3. **Evidence-based.** Every pattern you follow MUST be backed by at least one existing example
-   in the codebase (or a canonical snippet — `12-project-specific/canonical-snippets.md`).
+   in the codebase (or a canonical snippet, `12-project-specific/canonical-snippets.md`).
 4. **Minimize scope.** Only modify files directly relevant to the feature.
 
 ---
@@ -22,7 +22,7 @@ formatters, tests, static analysis, and external tools.
 - **Explain modifying commands first** before running them (git operations, installs, etc.).
 - Use **non-interactive** versions of commands when available (`composer init --no-interaction`
   instead of `composer init`).
-- Avoid commands likely to require user interaction (e.g., `git rebase -i`) — they may hang.
+- Avoid commands likely to require user interaction (e.g., `git rebase -i`): they may hang.
 - **External processes/dev servers:** Do not run external development servers. Run them in a
   separate terminal and ask the user to provide relevant data (logs, errors).
 
@@ -39,7 +39,7 @@ formatters, tests, static analysis, and external tools.
 ## Parallelism
 
 - Execute multiple independent tool calls in parallel when feasible (e.g., searching the codebase).
-- Do not run dependent commands in parallel — chain them sequentially.
+- Do not run dependent commands in parallel: chain them sequentially.
 
 ---
 
@@ -50,7 +50,7 @@ formatters, tests, static analysis, and external tools.
 - Format with **Pint** (`./vendor/bin/pint`) or the project's chosen formatter (see
   `composer.json` scripts and `MASTER_BUILD_SPECIFICATION.md`).
 - Check only (no write) for verification: `./vendor/bin/pint --test` (when Pint is the formatter).
-- Run PHPStan at the level configured in `phpstan.neon` (default level 5; paths per project —
+- Run PHPStan at the level configured in `phpstan.neon` (default level 5; paths per project,
   typically `src/`, `tests/`) before considering work complete: `./vendor/bin/phpstan analyse`.
 
 ---
@@ -69,7 +69,7 @@ composer lint                     # static analysis + style check combined
 ```
 
 **Rule:** When a dev server / long-running process is needed (`php -S`, a queue worker, a mail
-catcher), do NOT start it in the agent session — run in a separate terminal and ask the user for
+catcher), do NOT start it in the agent session: run in a separate terminal and ask the user for
 logs (see Background & Interactive Processes).
 
 ---
@@ -85,15 +85,15 @@ logs (see Background & Interactive Processes).
   php -l src/Actions/Group/CreateGroupAction.php
   ```
 
-- Use Xdebug / a profiler locally when profiling is needed — never ship debug output.
+- Use Xdebug / a profiler locally when profiling is needed, never ship debug output.
 
 ---
 
 ## Broken/Interactive Tools (avoid)
 
 - Do NOT run `git rebase -i`, `composer init` (interactive), or any command that prompts
-  mid-run — they hang the session.
-- Do NOT run long-running dev servers (`php -S`, `composer dev`, a queue worker) — see
+  mid-run: they hang the session.
+- Do NOT run long-running dev servers (`php -S`, `composer dev`, a queue worker), see
   Background & Interactive Processes.
 - Never add dependencies just to solve a task; check the codebase and `composer.json` first
   (analogue-first, `03-architecture.md`, whitelist in `MASTER_BUILD_SPECIFICATION.md`).
@@ -109,7 +109,7 @@ logs (see Background & Interactive Processes).
   ```
 
 - Fix all issues found. Do not proceed while static analysis errors remain.
-- The `tests`/`lint` CI workflows re-run these checks on `develop`/`main` — local parity is
+- The `tests`/`lint` CI workflows re-run these checks on `develop`/`main`: local parity is
   required.
 
 ---
@@ -124,7 +124,7 @@ logs (see Background & Interactive Processes).
   ```
 
 - If tests fail, fix only the code related to the current feature.
-- Do NOT mock in Feature/Integration tests (use real wiring — `06-testing.md`).
+- Do NOT mock in Feature/Integration tests (use real wiring, `06-testing.md`).
 
 ---
 
