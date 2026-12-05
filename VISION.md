@@ -10,7 +10,8 @@
 
 ```
 LAPISAN 1: ARTEFAK (yang dikonsumsi proyek konsumen)
-└── templates/laravel/   set instruksi berakar pada LingSID (konstitusi + modul 01–21)
+├── templates/laravel/      set instruksi berakar pada LingSID (konstitusi + modul 01–21)
+└── templates/vanilla-php/  set PHP vanilla (konstitusi + modul 01–21)
 
 LAPISAN 2: PABRIK (yang memproduksi & menjaga lapisan 1)
 ├── AGENTS.md        self-instruction arsitek (peran, larangan, aturan git)

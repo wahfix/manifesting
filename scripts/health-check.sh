@@ -9,7 +9,9 @@
 #      git-tracked (a tracked file is not affected by .gitignore ignores and
 #      reaches PRs).
 #   3. No generated OpenCode adoption artifacts are present in the repo root.
-#   4. Anti-AI-slop gate (scripts/antislop-check.sh): dokumen authoring bebas
+#   4. Template structure completeness (constitution, README, module set
+#      01-11 and 13-21, and 12-project-specific/canonical-snippets.md).
+#   5. Anti-AI-slop gate (scripts/antislop-check.sh): dokumen authoring bebas
 #      pola marketing/AI-slop (buzzword, klaim tanpa bukti, frase generik).
 #
 # Frameworks are auto-discovered: any non-hidden directory under templates/
@@ -65,12 +67,59 @@ fi
 say "== Framework terdeteksi: ${framework_dirs[*]} =="
 say ""
 
+say "== Kelengkapan struktur template =="
+
+EXPECTED_MODULES=(01 02 03 04 05 06 07 08 09 10 11 13 14 15 16 17 18 19 20 21)
+
+for f in "${framework_dirs[@]}"; do
+  structure_ok=1
+
+  for required in \
+    "$f/ai-instructions.md" \
+    "$f/ai-instructions/README.md" \
+    "$f/ai-instructions/12-project-specific" \
+    "$f/ai-instructions/12-project-specific/canonical-snippets.md"; do
+    if [[ ! -e "$required" ]]; then
+      fail "struktur $f: wajib ada $required"
+      structure_ok=0
+    fi
+  done
+
+  for n in "${EXPECTED_MODULES[@]}"; do
+    mapfile -t matches < <(find "$f/ai-instructions" -maxdepth 1 -type f -name "$n-*.md" 2>/dev/null)
+    if [[ ${#matches[@]} -eq 0 ]]; then
+      fail "struktur $f: modul $n-*.md tidak ditemukan"
+      structure_ok=0
+    elif [[ ${#matches[@]} -gt 1 ]]; then
+      fail "struktur $f: modul $n-*.md duplikat (${#matches[@]} file)"
+      structure_ok=0
+    fi
+  done
+
+  while IFS= read -r numbered; do
+    base="$(basename "$numbered")"
+    num="${base%%-*}"
+    if [[ " ${EXPECTED_MODULES[*]} " != *" $num "* ]]; then
+      fail "struktur $f: modul bernomor tidak dikenal: $base"
+      structure_ok=0
+    fi
+  done < <(find "$f/ai-instructions" -maxdepth 1 -type f -name '[0-9][0-9]-*.md' 2>/dev/null)
+
+  if [[ $structure_ok -eq 1 ]]; then
+    ok "$f: konstitusi + README + 20 modul + bank snippet"
+  fi
+done
+
+say ""
 say "== Referensi silang antar file instruksi =="
 
-# Collect every backtick-coded path token from repo-root and framework markdown files.
-# Vendor skills hidup di <Framework>/opencode/ (mirror .opencode/ root): konten
-# pihak ketiga, bukan anchor instruksi → dilewati seperti .opencode/.
+# Collect every backtick-coded path token from repo-root, self-hosting, and framework markdown files.
+# Konten vendor (mis. <Framework>/opencode/ bila ada, mirror .opencode/ root) bukan
+# anchor instruksi → dilewati seperti .opencode/.
 mapfile -t md_files < <(find . -maxdepth 1 -name '*.md')
+for m in .opencode/agents/*.md .opencode/skills/team-authoring/SKILL.md; do
+  [[ -f "$m" ]] && md_files+=("$m")
+done
 for f in "${framework_dirs[@]}"; do
   while IFS= read -r m; do
     md_files+=("$m")

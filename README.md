@@ -24,9 +24,15 @@ instruksi.
 manifesting/
 ├── AGENTS.md            ← Self-instruction arsitek (peran, larangan, aturan git)
 ├── ARCHITECT-GUIDE.md   ← Playbook authoring (wajib dibaca penuh sebelum bekerja)
+├── README.md            ← Orientasi repo, adopsi, dan status template
 ├── VISION.md            ← Visi meta: proyek authoring dua lapisan
+├── CHANGELOG.md         ← Riwayat perubahan
+├── LICENSE              ← Lisensi MIT
+├── assets/logo.svg      ← Logo repository
 ├── scripts/             ← Quality gates: health-check, antislop-check, install-hooks
+├── .githooks/pre-commit ← Hook pre-commit (health-check, markdownlint, bash -n)
 ├── .github/workflows/   ← CI: Markdown lint, Shellcheck, Instruction integrity, Shell syntax
+├── .markdownlint-cli2.yaml ← Konfigurasi markdownlint
 ├── .gitignore           ← Mencegah artefak adopsi ter-commit
 ├── .opencode/           ← Self-hosting: skill anti-slop, skill team-authoring, subagent
 └── templates/           ← Set instruksi per framework
@@ -123,13 +129,9 @@ Setiap set wajib memuat KLAUSA 1–5 (detail penuh di `ARCHITECT-GUIDE.md` bagia
 
 ## Aturan Repo
 
-- **`main` dilindungi**: tidak ada commit, push, atau merge langsung ke `main`. Kerja di
-  branch pendek (`feat/…`, `fix/…`, `docs/…`, `chore/…`) dari `main`, lalu buka PR.
-- **Artefak adopsi dilarang di root**: `AGENTS.md` hasil salinan dan `ai-instructions/`
-  hanya boleh berada di proyek konsumen.
-- Commit ringkas dalam bahasa Inggris, verb-prefixed (mis. `Add canonical snippet bank`).
-- Perubahan besar ditawarkan dulu ke operator ("commit + push?") dan menunggu persetujuan.
-- Sebelum commit: cek `git status`, `git diff`, dan `git log --oneline -10`.
+Aturan lengkap ada di `AGENTS.md` bagian 4. Ringkasnya: `main` dilindungi dan hanya
+menerima perubahan via PR; kerja di branch pendek dari `main`; commit ringkas berbahasa
+Inggris; artefak adopsi tidak boleh berada di root repo ini.
 
 ## Status
 
