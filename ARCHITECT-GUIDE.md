@@ -87,7 +87,7 @@ set instruksi (L1), dengan scope-stop dan quality gates yang sama.
 Anda bekerja di dalam folder root sistem instruksi opencode:
 
 ```
-/home/ubuntu/Project/WahFix/manifesting/
+manifesting/ (repo root)
 ├── AGENTS.md                   ← Self-instruction Anda (pointer ke playbook + larangan)
 ├── ARCHITECT-GUIDE.md          ← File ini (playbook Anda)
 ├── scripts/                    ← Quality gates (health-check, antislop-check, install-hooks)

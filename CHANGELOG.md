@@ -4,7 +4,7 @@ Semua perubahan menonjol pada proyek ini dicatat di file ini.
 
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/), dan versi
 mengikuti [Semantic Versioning](https://semver.org/). Versi diambil dari git tag
-(`composer.json` sengaja tidak memuat field `version` — versi ditentukan oleh tag).
+(tidak ada file manifest yang memuat field `version`; versi ditentukan oleh tag).
 
 ## [Unreleased]
 
@@ -134,5 +134,5 @@ Rilis pertama yang di-tag (tag git `v0.2.5`).
   code (PR #52) dan migrasi agent ke layout agents/ V2 (PR #51).
 - Terverifikasi: health-check 127 pass, CI Lint / Meta / Tests sukses di `main`.
 
-[0.2.5]: https://github.com/wahfix/ainstruct/releases/tag/v0.2.5
-[0.3.0]: https://github.com/wahfix/ainstruct/releases/tag/v0.3.0
+[0.2.5]: https://github.com/wahfix/manifesting/releases/tag/v0.2.5
+[0.3.0]: https://github.com/wahfix/manifesting/releases/tag/v0.3.0
