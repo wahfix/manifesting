@@ -1,9 +1,9 @@
-# FORBIDDEN BEHAVIOR — Explicit Prohibitions
+# FORBIDDEN BEHAVIOR: Explicit Prohibitions
 
 > [!IMPORTANT]
 > **This file is the SINGLE SOURCE OF TRUTH for prohibited behaviors.** Modules 03, 05, 06,
 > 07, 10, 15–18, 20, 21 and project-specific files may reference these prohibitions, but the
-> authoritative list lives here. When adding/removing a prohibition, update THIS file — do not
+> authoritative list lives here. When adding/removing a prohibition, update THIS file: do not
 > drift the other modules. If another module conflicts with this file, this file wins (see
 > `01-governance.md` conflict resolution).
 
@@ -22,12 +22,12 @@ explicitly overrides them for a specific task.
 - ❌ Putting business logic in Entry handlers (HTTP handlers / CLI commands).
 - ❌ Accessing the data layer directly from Actions, Services, or Entry handlers (must go through
   Repository).
-- ❌ Writing procedural code outside a class (every use case is a class — OOP hard rule).
+- ❌ Writing procedural code outside a class (every use case is a class, OOP hard rule).
 - ❌ Creating generic catch-all `Service`/`Helper`/`Utils` classes or empty DTOs without a clear
-  need (a domain-named **Service** layer is legitimate and required when warranted — see
+  need (a domain-named **Service** layer is legitimate and required when warranted, see
   `03-architecture.md`; it is not forbidden, only gratuitous services are).
 - ❌ Creating unnecessary abstractions beyond the canonical Contracts (add ad-hoc contracts only
-  when a real need exists — the canonical architectural Contracts exist even with one
+  when a real need exists: the canonical architectural Contracts exist even with one
   implementation).
 - ❌ Creating files outside the feature's context.
 - ❌ Violating dependency direction rules:
@@ -48,7 +48,7 @@ explicitly overrides them for a specific task.
 - ❌ Using PHPDoc `@test` annotations or omitting the `#[Test]` attribute on test methods
   (`it_…`/`user_can_…` names are fine **with** the attribute).
 - ❌ Adding comments unless asked.
-- ❌ Writing code that is not self-explanatory — a line that needs a comment to be understood;
+- ❌ Writing code that is not self-explanatory: a line that needs a comment to be understood;
   fix the code (rename/extract/simplify), do not comment it.
 - ❌ Adding comments that re-state what the code does (chit-chat, e.g. `// increment total`).
 - ❌ Using `declare(strict_types=1)` unless the project explicitly adopts it in
@@ -61,12 +61,12 @@ explicitly overrides them for a specific task.
 
 ## UI & Copy Violations
 
-- ❌ Producing UI copy, user-facing text, or prose output containing AI-slop patterns — marketing
-  buzzwords (the Empty AI Vocabulary list), un-evidenced claims, generic filler — when the
+- ❌ Producing UI copy, user-facing text, or prose output containing AI-slop patterns: marketing
+  buzzwords (the Empty AI Vocabulary list), un-evidenced claims, generic filler, when the
   anti-slop filter (`.opencode/skills/antislop/SKILL.md` + concern skill) is available; the
   filter's Delivery Gate MUST run before such output is final (see `10-quality-gates.md`).
 - ❌ Silently bypassing the anti-slop gate or allowlisting its findings without justification in
-  the decision log — the filter, when installed, is authoritative for what counts as AI-slop.
+  the decision log: the filter, when installed, is authoritative for what counts as AI-slop.
 
 ---
 
@@ -79,19 +79,19 @@ explicitly overrides them for a specific task.
 - ❌ Fixing bugs not directly related to the current task.
 - ❌ Doing work directly on `develop` or `main` (create a feature branch from `develop`).
 - ❌ Pushing to `main`, or targeting `main` with a PR, outside the approved release flow (main
-  accepts changes only via a green-CI, reviewed release PR from `develop` — see `08-git.md`).
+  accepts changes only via a green-CI, reviewed release PR from `develop`: see `08-git.md`).
 - ❌ Creating empty commits.
 - ❌ Pushing secrets or credentials.
 - ❌ Using `dd()`, `dump()`, or `ray()` in committed code.
 - ❌ Running the full test suite unless explicitly asked.
-- ❌ Mocking in Feature/Integration tests (use real wiring — `06-testing.md`).
-- ❌ Calling an instance Action `handle()` statically (`SomeAction::handle(...)`) — resolve and
+- ❌ Mocking in Feature/Integration tests (use real wiring, `06-testing.md`).
+- ❌ Calling an instance Action `handle()` statically (`SomeAction::handle(...)`), resolve and
   call via the container on an instance.
-- ❌ Calling `$action->execute(...)` — no such method exists on the Action abstraction
+- ❌ Calling `$action->execute(...)`, no such method exists on the Action abstraction
   (`handle()` is the only invocation API).
-- ❌ Passing a second argument to `handle()` (`$action->handle($payload, $extra)`) — the extra
+- ❌ Passing a second argument to `handle()` (`$action->handle($payload, $extra)`), the extra
   argument is ignored and the call breaks the array-payload protocol.
-- ❌ Passing a scalar payload to a **RuledAction** (`→handle($id)`) — ruled actions require an
+- ❌ Passing a scalar payload to a **RuledAction** (`→handle($id)`), ruled actions require an
   array payload or they throw `InvalidArgumentException('Payload must be an array.')`; put
   `'id'`/an Entity inside the array instead (`→handle(['id' => $id])`).
 - ❌ Reproducing any `// BAD` pattern from `12-project-specific/canonical-snippets.md`.
@@ -100,27 +100,27 @@ explicitly overrides them for a specific task.
 - ❌ Passing payload keys to Actions that do not match the repository columns or the RuledAction
   validation rules.
 - ❌ Inventing classes, methods, signatures, or API behavior from memory without opening the real
-  file in the codebase (`12-project-specific/canonical-snippets.md` — evidence-anchored
+  file in the codebase (`12-project-specific/canonical-snippets.md`, evidence-anchored
   programming). "It probably has `update()`" is a violation; verify first.
 - ❌ Marking work complete without the Senior Self-Review Rubric (`10-quality-gates.md`) and the
-  edge-case probes (`15-edge-cases.md`) applied to the touched code paths — the honest estimate
+  edge-case probes (`15-edge-cases.md`) applied to the touched code paths: the honest estimate
   of "done" includes the boundaries tested. See `16-debugging.md` for the loop a live bug must
   follow (reproduce → isolate → hypothesize → minimal fix → verify), not shotgun edits.
 - ❌ Swallowing exceptions silently (empty `catch`, `catch () { /**/ }` without a documented
-  reason) — errors are a contract (`20-frontend-and-contracts.md`); an absorbed error without a
+  reason), errors are a contract (`20-frontend-and-contracts.md`); an absorbed error without a
   decision-logged reason is a defect.
 - ❌ Hardcoding user-facing strings into code/components instead of lang files when the project
-  uses i18n (`20-frontend-and-contracts.md` — UI text & i18n).
-- ❌ Adding a dependency without audit + justification — existing-alternative check,
+  uses i18n (`20-frontend-and-contracts.md`, UI text & i18n).
+- ❌ Adding a dependency without audit + justification: existing-alternative check,
   `composer audit`, and a decision-log reason; a package duplicating an existing capability is
   scope creep (`21-state-delivery-environment.md`).
 - ❌ Running irreversible data operations (dropping columns/tables, lossy type changes, data
   deletion) without operator confirmation, and writing schema changes without a safe rollback
   (`19-data-reliability.md`).
 - ❌ Building phase N+1 before phase N is verified, or declaring a multi-layer feature complete
-  without per-phase verification (`18-planning-and-safe-change.md` — phase decomposition).
+  without per-phase verification (`18-planning-and-safe-change.md`, phase decomposition).
 - ❌ Introducing dead code: a `rules()` method with no validation need, an unused `$payload`, an
-  unused method/parameter/import, or a class nothing references (Necessity Ladder —
+  unused method/parameter/import, or a class nothing references (Necessity Ladder:
   `03-architecture.md`).
 
 ---
@@ -134,7 +134,7 @@ explicitly overrides them for a specific task.
 - ❌ Logging passwords, tokens, or sensitive data.
 - ❌ Returning raw database errors to users.
 - ❌ Building SQL query strings by concatenating user input (always prepared statements /
-  parameter binding — `13-database.md`).
+  parameter binding: `13-database.md`).
 - ❌ Skipping CSRF verification on state-changing requests when sessions/cookies are used.
 
 ---

@@ -1,4 +1,4 @@
-# NAMING — Conventions for All Artifacts
+# NAMING: Conventions for All Artifacts
 
 This file defines naming conventions for context/action-based, Repository-driven projects. Apply them where the technology matches.
 
@@ -50,17 +50,17 @@ App\{Layer}\{Context}\{ClassName}
 
 | Method | Purpose | Location |
 |--------|---------|----------|
-| `handle()` | Public entry point — triggers the Action | `Action` base class |
-| `handler()` | Protected — contains actual business logic | Action subclasses |
+| `handle()` | Public entry point: triggers the Action | `Action` base class |
+| `handler()` | Protected: contains actual business logic | Action subclasses |
 | `rules()` | Returns validation rules array | `RuledActionContract` |
-| `__invoke()` | Declared by `InvokeableActionContract` — **currently unused**; the working invocation API is `handle()` | `InvokeableActionContract` |
+| `__invoke()` | Declared by `InvokeableActionContract`: **currently unused**; the working invocation API is `handle()` | `InvokeableActionContract` |
 | `query()` | Build Eloquent query builder | `ModelRepository` |
 | `store()` | Create and persist entity | `ModelRepository` |
 | `findOrFail()` | Find or throw exception | `ModelRepository` |
 | `findBySlug()` | Find by slug field | `ModelRepository` |
 
-**Never directly call `handler()`** — it is protected and intended for internal use.
-**`execute()` does not exist** anywhere in the action abstraction — do not call it (covered in `11-forbidden-behavior.md`).
+**Never directly call `handler()`**: it is protected and intended for internal use.
+**`execute()` does not exist** anywhere in the action abstraction: do not call it (covered in `11-forbidden-behavior.md`).
 
 ---
 
@@ -74,14 +74,14 @@ public function __construct(protected CreateWebArticleAction $createWebArticleAc
 
 $article = $this->createWebArticleAction->handle($request->all());
 
-// Method injection — acceptable in phpstan-friendly contexts
+// Method injection: acceptable in phpstan-friendly contexts
 $article = $createWebArticleAction->handle($request->all());
 ```
 
-- `$action->handle($payload)` — public entry point on the instance; `$payload` is a **single array** for ruled actions (whole input, optionally with `'id'` or a Model key merged in).
-- `$action->handle()` — no-arg for non-ruled list actions.
-- `$action->handle($model)` — only a non-ruled action may take a Model payload.
-- `$action->execute(...)` — does NOT exist; never call it.
+- `$action->handle($payload)`: public entry point on the instance; `$payload` is a **single array** for ruled actions (whole input, optionally with `'id'` or a Model key merged in).
+- `$action->handle()`: no-arg for non-ruled list actions.
+- `$action->handle($model)`, only a non-ruled action may take a Model payload.
+- `$action->execute(...)` does NOT exist; never call it.
 
 **NEVER call `handle()` statically** (`XxxAction::handle(...)`). `handle()` is an instance method; the bare `handle(array)` signature is NOT static in this project (existing static invocations in the codebase are known defects). Always resolve the action and call it on an instance.
 
@@ -93,7 +93,7 @@ $article = $createWebArticleAction->handle($request->all());
 
 - Plural, snake_case: `residents` → `sid_residents`, `articles` → `web_articles`, `pages` → `web_pages`, `groups`, `terms`, `metadatas`, `menus`.
 - Domain-owned tables carry the context prefix: `sid_`, `web_`.
-- Pivot tables: `model_has_{relation}` — `model_has_groups`, `model_has_terms`, `model_has_metadata` (Spatie permission uses `model_has_roles`, `model_has_permissions`).
+- Pivot tables: `model_has_{relation}`: `model_has_groups`, `model_has_terms`, `model_has_metadata` (Spatie permission uses `model_has_roles`, `model_has_permissions`).
 
 ### Columns
 
@@ -183,5 +183,5 @@ enum GroupEnum: string
 Do NOT use:
 
 - Technical names for domain concepts: `TypeService`, `DataHandler`, `Manager`.
-- Generic names: `Helper.php`, `Utils.php`, `Service.php` — **generic** names are prohibited; a **domain-named** Service (`ArticleService`, `ResidentService`) is a valid, welcome layer pattern (see `03-architecture.md`).
+- Generic names: `Helper.php`, `Utils.php`, `Service.php`: **generic** names are prohibited; a **domain-named** Service (`ArticleService`, `ResidentService`) is a valid, welcome layer pattern (see `03-architecture.md`).
 - Correct: `CreateWebArticleAction`, `GetSidResidentsAction`, `SidResidentRepository`, `HasGroups.php`, `ArticleService`.

@@ -1,8 +1,8 @@
-# ARCHITECTURE — Patterns, Layers, Boundaries
+# ARCHITECTURE: Patterns, Layers, Boundaries
 
 This file defines the architectural patterns, layer responsibilities, and dependency rules of a
 **vanilla PHP** project: PHP ^8.2 + Composer + PSR-4, no full framework, with
-`illuminate/container` as the DI container (`illuminate/support` — `Str`, `Collection` —
+`illuminate/container` as the DI container (`illuminate/support`, which provides `Str` and `Collection`,
 permitted). The architecture is class-based end to end: every use case is an `Action`, data
 access lives in `Repository` classes, cross-cutting logic lives in domain-named `Service`
 classes, and architectural contracts are part of the design (a contract exists even when it has
@@ -13,16 +13,16 @@ one implementation).
 ## Layer Architecture
 
 ```
-Entry (HTTP handler / CLI command — thin)
+Entry (HTTP handler / CLI command, thin)
     ↓
 Action (business logic orchestration + validation)
     ↓
-Repository (data access — the ONLY layer allowed to touch the data layer)
+Repository (data access, the ONLY layer allowed to touch the data layer)
     ↓
 Entity / Model (data structure, invariants)
 ```
 
-A **Service layer** is equally legitimate and equally important as Actions — it is introduced
+A **Service layer** is equally legitimate and equally important as Actions: it is introduced
 whenever business logic is genuinely cross-cutting or reused across use cases. See the
 **Service Layer** section below.
 
@@ -34,13 +34,13 @@ whenever business logic is genuinely cross-cutting or reused across use cases. S
   (`public/index.php` + `src/Entry/Http/...`); in a CLI project it is `bin/...` scripts that
   resolve an Action from the container and call it.
 - **Rules:**
-  - Entry classes MUST be thin — no business logic.
+  - Entry classes MUST be thin, no business logic.
   - Entry CAN handle authentication and authorization for HTTP transport.
-  - Entry MUST NOT validate business data inline — validation lives in RuledActions.
+  - Entry MUST NOT validate business data inline: validation lives in RuledActions.
   - Entry MUST NOT access the data layer directly.
   - Entry MUST NOT call Repositories directly (only via Actions/Services).
   - Use constructor injection for the Actions an entry needs; resolve them from the container
-    (composition root — see Bootstrap section).
+    (composition root, see Bootstrap section).
   - Entry passes the whole user input to Actions as a **single array payload**:
     `$action->handle($input)` (or `['id' => $id] + $input` for model-aware updates). Never pass
     a second argument.
@@ -49,12 +49,12 @@ whenever business logic is genuinely cross-cutting or reused across use cases. S
 
 - **Responsibility:** Orchestrate business logic, validate input, coordinate between Repositories.
 - **Rules:**
-  - Actions orchestrate — they call Repositories, other Actions, and, when warranted, Services.
+  - Actions orchestrate: they call Repositories, other Actions, and, when warranted, Services.
   - Actions MUST NOT handle authentication/authorization.
   - Actions with validation implement `RuledActionContract` and define `rules(array $payload): array`.
-  - Actions without validation are plain Actions — they MUST NOT define a `rules()` method or
-    receive a `$validatedPayload` parameter they do not use (no dead code — Necessity Ladder below).
-  - Actions return entities, collections, arrays, or primitives — never responses.
+  - Actions without validation are plain Actions: they MUST NOT define a `rules()` method or
+    receive a `$validatedPayload` parameter they do not use (no dead code, Necessity Ladder below).
+  - Actions return entities, collections, arrays, or primitives, never responses.
   - Actions inject Repositories via constructor.
   - Actions live under `src/Actions/{Context}/…` and extend `src/Abstractions/Action` (or
     `IndexAction` for list actions).
@@ -63,7 +63,7 @@ whenever business logic is genuinely cross-cutting or reused across use cases. S
 
 ### Repository Layer
 
-- **Responsibility:** Data access only — query the chosen data layer (PDO, query builder, an
+- **Responsibility:** Data access only. Query the chosen data layer (PDO, query builder, an
   external API, in-memory store), return entities/collections/records.
 - **Rules:**
   - Repositories are the ONLY layer that talks to the data layer. Direct queries anywhere else
@@ -91,7 +91,7 @@ whenever business logic is genuinely cross-cutting or reused across use cases. S
 
 ## Service Layer (mandatory when warranted)
 
-A **Service layer is required the moment logic is cross-cutting** — shared across multiple
+A **Service layer is required the moment logic is cross-cutting**: shared across multiple
 Actions/aggregates, spans several repositories, coordinates transactions, or integrates external
 systems. Single-concern use-case logic stays in Actions (the default).
 
@@ -104,7 +104,7 @@ systems. Single-concern use-case logic stays in Actions (the default).
 - **Rules (same as Actions):** constructor injection; no data-access directly (delegate to
   Repositories); no business logic in Entry classes.
 - **Dependency direction:** a Service MAY call Repositories, other Services, and Actions.
-  Entry MAY delegate to Services instead of Actions — Services and Actions are peer layers.
+  Entry MAY delegate to Services instead of Actions: Services and Actions are peer layers.
 - **Data passing:** entities/arrays by default.
 - This is a **mandatory** allowance when warranted: introduce Services with a real need, never
   gratuitously, but never copy-paste logic either.
@@ -114,7 +114,7 @@ systems. Single-concern use-case logic stays in Actions (the default).
 ## Contracts (part of the architecture DNA)
 
 Architectural contracts are first-class citizens of this template. They define the shape of the
-layers and exist **even when there is a single implementation** — that is the point: they are the
+layers and exist **even when there is a single implementation**. That is the point: they are the
 architecture's vocabulary, not a speculative abstraction.
 
 **Canonical (always present):**
@@ -134,13 +134,13 @@ canonical set is what makes contracts DNA; inventing a new contract per use case
 
 ## File Structure (Action / Repository / Service)
 
-All application layers follow **context-based organization** — mirror domain context, not
+All application layers follow **context-based organization**: mirror domain context, not
 technical type-first:
 
 ```
 src/
 ├── Abstractions/                 ← base classes the layers extend
-│   ├── Action.php                (base Action class — handle()/handler())
+│   ├── Action.php                (base Action class, handle()/handler())
 │   ├── IndexAction.php           (base for list actions)
 │   └── Repository/Repository.php (base Repository class)
 ├── Contracts/                    ← canonical architecture contracts (see above)
@@ -162,10 +162,10 @@ namespace must be recorded in `MASTER_BUILD_SPECIFICATION.md`.
 
 **Composition rules:**
 
-- A Service MAY call Repositories, other Services, and Actions — it composes several
+- A Service MAY call Repositories, other Services, and Actions: it composes several
   services/actions/repositories for one cohesive workflow.
 - An Action stays single-concern (one use case) and calls Repositories (and other Actions).
-- A Repository is always the bottom application layer for data — Services and Actions both
+- A Repository is always the bottom application layer for data: Services and Actions both
   delegate data access to Repositories.
 - Entry delegates to either an Action or a Service (never to a Repository directly).
 
@@ -199,18 +199,18 @@ Dependency injection is done via `illuminate/container` (`Illuminate\Container\C
 The composition root is the only place that decides how the graph is built:
 
 - **Auto-resolution is the default.** Constructor parameters that can be resolved from the
-  container (concrete classes) are auto-resolved — no binding needed.
+  container (concrete classes) are auto-resolved, no binding needed.
 - **Explicit binding only where needed** (interface → implementation, primitive parameters,
   values from environment). Bindings live in `src/Bootstrap/` and are recorded in
   `MASTER_BUILD_SPECIFICATION.md`.
-- Entry scripts resolve from the container (`$container->get(SomeAction::class)`) — never build
+- Entry scripts resolve from the container (`$container->get(SomeAction::class)`), never build
   the graph by hand in an entry handler.
 - Consumers receive dependencies via constructor injection; `new` inside a consumer is only
   allowed for value objects and factories, never for wired services.
 
 ---
 
-## Necessity Ladder (anti-dead-code — normalize on the actual use case)
+## Necessity Ladder (anti-dead-code, normalize on the actual use case)
 
 Classes and layers are **obligatory**; the weight of each class adapts to the use case. Use this
 ladder every time you plan a class:
@@ -245,7 +245,7 @@ still a class; a handler that reads no input still has a `handler()`. Only the s
 
 - Use the base `Action` / `IndexAction` classes for business logic.
 - Use a domain **Service** layer when a use case spans multiple Actions/aggregates or is shared
-  across contexts — required when warranted, never gratuitous.
+  across contexts: required when warranted, never gratuitous.
 - Copy canonical snippets from `12-project-specific/canonical-snippets.md` (or the project's own
   analogues), changing only identifiers/values.
 - Use the base `Repository` for data access; the Repository layer is the ONLY data-access layer.
@@ -256,7 +256,7 @@ still a class; a handler that reads no input still has a `handler()`. Only the s
 
 **DON'T:**
 
-- Create generic catch-all classes (`Service.php`, `Helper.php`, `Utils.php`) — a Service MUST be
+- Create generic catch-all classes (`Service.php`, `Helper.php`, `Utils.php`). A Service MUST be
   domain-named and serve a concrete reused concern.
 - Introduce Services gratuitously (without a cross-cutting/reused need).
 - Add methods, parameters, `rules()`, or `$payload` a use case does not use (dead code).
@@ -267,24 +267,24 @@ still a class; a handler that reads no input still has a `handler()`. Only the s
 
 ## Architectural Decisions
 
-Key binding decisions for the vanilla-php template (TEMPLATE scope — recorded in
+Key binding decisions for the vanilla-php template (TEMPLATE scope, recorded in
 `12-project-specific/template-baseline.md`):
 
-1. **Class-Based Architecture (OOP hard rule)** — all code is wrapped in classes; no procedural
+1. **Class-Based Architecture (OOP hard rule)**: all code is wrapped in classes; no procedural
    code outside a class. Use cases are Actions; data access is Repositories; shared logic is
    Services; shape is defined by Contracts. (INVARIANT)
-2. **Repository for All Data Access** — only the Repository layer interacts with the data layer;
+2. **Repository for All Data Access**: only the Repository layer interacts with the data layer;
    direct queries outside a Repository are forbidden. (INVARIANT)
-3. **Services required when warranted** — no gratuitous Services; no copy-pasted logic either.
-4. **Validation in Actions** — RuledActions validate via `rules(array $payload)`; entry
+3. **Services required when warranted**: no gratuitous Services; no copy-pasted logic either.
+4. **Validation in Actions**: RuledActions validate via `rules(array $payload)`; entry
    validation is transport-level only.
-5. **Context-Based Directory Organization** — code organized by domain context.
-6. **Feature Stops at Action Layer** — unless explicitly asked, do not create Entry handlers or
+5. **Context-Based Directory Organization**: code organized by domain context.
+6. **Feature Stops at Action Layer**: unless explicitly asked, do not create Entry handlers or
    frontend components.
-7. **Contract DNA** — the canonical Contracts exist even with a single implementation; ad-hoc
+7. **Contract DNA**: the canonical Contracts exist even with a single implementation; ad-hoc
    contracts are created only with a clear need.
-8. **Auto-Resolution Over Manual Binding** — prefer `illuminate/container` auto-resolution.
-9. **No Dead Code** — every method/parameter/`rules()`/`$payload`/import is justified by the use
+8. **Auto-Resolution Over Manual Binding**: prefer `illuminate/container` auto-resolution.
+9. **No Dead Code**: every method/parameter/`rules()`/`$payload`/import is justified by the use
    case (Necessity Ladder). (INVARIANT)
 
 ---
@@ -293,17 +293,16 @@ Key binding decisions for the vanilla-php template (TEMPLATE scope — recorded 
 
 **`12-project-specific/canonical-snippets.md` is the authoritative snippet bank** (Action base,
 ruled/plain actions, repositories, services, contracts, entities, bootstrap wiring, tests). Its
-snippets are the **declared canonical forms** of this template — copy them verbatim for new code
-until the project's own code establishes a different precedent. §15 (Engine Evidence) points to
-the ainstruct engine's live WebUI as a working example of these forms (vanilla PHP + Laravel DI)
-— an honest exception to the declared-form rule, labeled inside the bank.
+snippets are the **declared canonical forms** of this template: copy them verbatim for new code
+until the project's own code establishes a different precedent. Every snippet in the bank is a
+declared form; no external codebase is cited as a second canonical.
 
 **Invocation protocol (MUST):**
 
-- `$action->handle($payload)` — single array payload (ruled actions validate inside).
-- `$action->handle(['id' => $id])` — id-driven use cases keep the id inside the payload array.
-- `$action->handle()` — non-ruled, no-input list/dashboard actions.
-- `$action->handle($entity)` — only a **non-ruled** action may receive a non-array payload.
+- `$action->handle($payload)`: single array payload (ruled actions validate inside).
+- `$action->handle(['id' => $id])`: id-driven use cases keep the id inside the payload array.
+- `$action->handle()`: non-ruled, no-input list/dashboard actions.
+- `$action->handle($entity)`: only a **non-ruled** action may receive a non-array payload.
 - **Never** pass a second argument to `handle()` and **never** call `execute()` (no such method
   exists).
 

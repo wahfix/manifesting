@@ -1,6 +1,6 @@
-# LINGUSID — Project-Specific Invariants
+# LINGUSID: Project-Specific Invariants
 
-This module applies ONLY when the repository is the **LingSID** project (Sistem Informasi Desa — Laravel 12 / Inertia / Vue 3 / TypeScript / Tailwind CSS v4 stack).
+This module applies ONLY when the repository is the **LingSID** project (Sistem Informasi Desa, Laravel 12 / Inertia / Vue 3 / TypeScript / Tailwind CSS v4 stack).
 
 ---
 
@@ -17,7 +17,7 @@ This module applies ONLY when the repository is the **LingSID** project (Sistem 
 
 ## Architecture Invariants
 
-1. **Actions are the business-logic default; Service layer is allowed — not yet adopted.** LingSID currently has NO Service layer and NO DTOs: business logic lives in Actions and data passes as arrays/Models. This is the **current state**, NOT a prohibition — the Service layer is a legitimate Laravel layer, equally important as Actions, and MAY be introduced when genuinely warranted (cross-cutting/reused logic spanning multiple Actions/aggregates). Services MUST be domain-named (`ArticleService`, `ResidentService`), constructor-injected, thin, and Repository-only for Eloquent (per `03-architecture.md`). Never create generic `Service.php`/`Helper.php`/`Utils.php`.
+1. **Actions are the business-logic default; Service layer is allowed, not yet adopted.** LingSID currently has NO Service layer and NO DTOs: business logic lives in Actions and data passes as arrays/Models. This is the **current state**, NOT a prohibition. The Service layer is a legitimate Laravel layer, equally important as Actions, and MAY be introduced when genuinely warranted (cross-cutting/reused logic spanning multiple Actions/aggregates). Services MUST be domain-named (`ArticleService`, `ResidentService`), constructor-injected, thin, and Repository-only for Eloquent (per `03-architecture.md`). Never create generic `Service.php`/`Helper.php`/`Utils.php`.
 2. **Repository-only Eloquent access.** Controllers/Actions must not query Eloquent directly.
 3. **Validation in RuledActions** (`rules(array $payload): array`). FormRequests are used ONLY for `Auth/` and `Settings/` flows.
 4. **Thin Controllers.** Controllers resolve Actions via constructor injection and delegate.
@@ -56,14 +56,14 @@ This module applies ONLY when the repository is the **LingSID** project (Sistem 
 
 ## Packages in Use
 
-- **spatie/laravel-permission** — roles & permissions (`HasRoles`, `HasPermissions`).
-- **spatie/laravel-medialibrary** — file/media attachments for models.
-- **spatie/laravel-activitylog** — audit trails on important mutations.
-- **spatie/laravel-backup**, **spatie/laravel-responsecache** — backup + response caching.
-- **laravel/scout** — search over Eloquent models.
-- **cviebrock/eloquent-sluggable** — URL slugs on publishable entities.
-- **staudenmeir/eloquent-has-many-deep** — deep relationship queries.
-- **barryvdh/laravel-dompdf**, **maatwebsite/excel** — document/export generation (SID letters, reports).
+- **spatie/laravel-permission**: roles & permissions (`HasRoles`, `HasPermissions`).
+- **spatie/laravel-medialibrary**: file/media attachments for models.
+- **spatie/laravel-activitylog**: audit trails on important mutations.
+- **spatie/laravel-backup**, **spatie/laravel-responsecache**: backup + response caching.
+- **laravel/scout**: search over Eloquent models.
+- **cviebrock/eloquent-sluggable**: URL slugs on publishable entities.
+- **staudenmeir/eloquent-has-many-deep**: deep relationship queries.
+- **barryvdh/laravel-dompdf**, **maatwebsite/excel**: document/export generation (SID letters, reports).
 
 Use these packages where applicable. Do NOT add new dependencies without checking the codebase first (analogue-first).
 

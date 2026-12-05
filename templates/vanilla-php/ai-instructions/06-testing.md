@@ -1,4 +1,4 @@
-# TESTING — Strategy, Patterns, Conventions
+# TESTING: Strategy, Patterns, Conventions
 
 This file defines testing conventions for PHPUnit-based vanilla PHP projects. Apply them where
 the technology matches. Testing details specific to the project (database setup, fixtures,
@@ -8,7 +8,7 @@ coverage targets) belong in `MASTER_BUILD_SPECIFICATION.md`.
 
 ## Framework & Configuration
 
-- **PHPUnit** (standalone — no framework test helpers).
+- **PHPUnit** (standalone, no framework test helpers).
 - **Configuration:** `phpunit.xml` at the project root (suites, bootstrap, coverage).
 - **Suites:** `Unit` and `Feature` (defined in `phpunit.xml`).
 - **Runner:** use the Composer script / vendor binary:
@@ -38,7 +38,7 @@ class SomeTest extends TestCase
 }
 ```
 
-**Do not use PHPDoc `@test` annotations and do not rely on the bare `test_` prefix alone** —
+**Do not use PHPDoc `@test` annotations and do not rely on the bare `test_` prefix alone**:
 `#[Test]` (PascalCase attribute class) is the canonical marker. Never write a test method that
 claims `it_` intent while skipping the attribute.
 
@@ -103,7 +103,7 @@ abstract class TestCase extends BaseTestCase
 
 ## Test Data
 
-- **Fixtures:** prefer builders/factories for entities (project convention — record in spec);
+- **Fixtures:** prefer builders/factories for entities (project convention, record in spec);
   direct construction is acceptable for simple cases.
 - **Database:** when the project uses a database, integration tests create schema per
   `MASTER_BUILD_SPECIFICATION.md` (in-memory SQLite by default; real DB only when the project
@@ -117,7 +117,7 @@ abstract class TestCase extends BaseTestCase
 - Mock at Repository layer for Unit tests (PHPUnit's built-in `createMock`).
 - Mock at the boundary for external integrations (HTTP clients, mailers, queues).
 - **DO NOT mock in Feature/Integration tests** where a real database or real dependency is
-  available — integration tests exercise real wiring.
+  available: integration tests exercise real wiring.
 - When mocking repositories, the mock is passed into the constructor directly:
 
   ```php
@@ -164,7 +164,7 @@ class CreateGroupActionTest extends TestCase
 ```
 
 > Actions are invoked with `->handle($payload)`. The `$action->execute($data)` form is a
-> **broken reference to a non-existent method** — never use it (see
+> **broken reference to a non-existent method**; never use it (see
 > `12-project-specific/canonical-snippets.md`).
 
 ---
@@ -217,11 +217,11 @@ $this->expectExceptionMessage('Group name is required.');
 - Cover every RuledAction: happy path + at least one validation-failure path (assert
   `ValidationException` or `InvalidArgumentException('Payload must be an array.')` for scalar
   misuse).
-- Repository tests cover the query methods a feature actually uses (only meaningful ones — no
+- Repository tests cover the query methods a feature actually uses (only meaningful ones, no
   coverage-only shells).
 - Guard clauses in Actions get a unit test asserting `expectException` +
   `expectExceptionMessage`.
-- Do NOT chase percentage targets — meaningful behavior tests matter; a passing suite with no
+- Do NOT chase percentage targets: meaningful behavior tests matter; a passing suite with no
   broken references beats a green percentage.
 - Use `--filter` to run only touched tests during development; full suite is for pre-PR/CI
   validation.
@@ -230,7 +230,7 @@ $this->expectExceptionMessage('Group name is required.');
 
 ## Broken Test Patterns (Never Reproduce)
 
-- ❌ Calling `$action->execute($data)` — the method does not exist (`handle()` is the only
+- ❌ Calling `$action->execute($data)`: the method does not exist (`handle()` is the only
   invocation API; see `11-forbidden-behavior.md`).
 - ❌ Mocking repositories in Feature/Integration tests when a real database is available.
 - ❌ PHPDoc `@test` / bare `test_` prefix without `#[Test]` attribute.

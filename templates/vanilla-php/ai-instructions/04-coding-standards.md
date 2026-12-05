@@ -1,4 +1,4 @@
-# CODING STANDARDS — Style, Formatting, Conventions
+# CODING STANDARDS: Style, Formatting, Conventions
 
 This file defines coding style, formatting rules, and code conventions. Some rules are universal;
 others are template or project-specific.
@@ -14,7 +14,7 @@ others are template or project-specific.
 - **Indentation:** 4 spaces (no tabs)
 - **Line endings:** LF
 - **Final newline:** Yes
-- **Strict types:** NOT used (no `declare(strict_types=1)` — template convention; consistent with
+- **Strict types:** NOT used (no `declare(strict_types=1)`, template convention; consistent with
   the architecture DNA; the project may override in `MASTER_BUILD_SPECIFICATION.md`)
 - **PHP version:** ^8.2
 
@@ -34,7 +34,7 @@ others are template or project-specific.
 - Constructor property promotion is the norm for injected dependencies.
 - `readonly` is allowed where the value is immutable (entities, value objects); promoted
   properties in Actions/Repositories/Services use `protected readonly` or plain `protected`
-  promotion — match the neighbour file.
+  promotion: match the neighbour file.
 - Method ordering: `__construct` → public methods → protected/private methods.
 
 ### Property Visibility
@@ -98,7 +98,7 @@ use App\Repositories\GroupRepository;
 
 ## Canonical Class Skeletons
 
-Copy these skeletons from the canonical bank `12-project-specific/canonical-snippets.md` —
+Copy these skeletons from the canonical bank `12-project-specific/canonical-snippets.md`;
 never paraphrase signatures. Skeleton shapes:
 
 ```php
@@ -136,18 +136,18 @@ class GetGroupsAction extends IndexAction
 ```
 
 ```php
-// Repository — base-class CRUD, custom query methods when needed
+// Repository: base-class CRUD, custom query methods when needed
 final class GroupRepository extends Repository
 {
     public function findByName(string $name): ?Group
     {
-        // data-layer query — the ONLY place data access happens
+        // data-layer query: the ONLY place data access happens
     }
 }
 ```
 
 ```php
-// Entity — structure + invariants
+// Entity: structure + invariants
 final readonly class Group
 {
     private function __construct(
@@ -167,7 +167,7 @@ final readonly class Group
 ```
 
 ```php
-// Service — cross-cutting domain logic (required when reused)
+// Service: cross-cutting domain logic (required when reused)
 final class GroupAssignmentService
 {
     public function __construct(protected GroupRepository $groups, protected AssignmentRepository $assignments) {}
@@ -180,7 +180,7 @@ final class GroupAssignmentService
 ```
 
 ```php
-// Bootstrap — composition root (auto-resolution default)
+// Bootstrap: composition root (auto-resolution default)
 $container = new Container();
 $container->singleton(GroupRepository::class);
 $action = $container->get(CreateGroupAction::class);
@@ -201,7 +201,7 @@ existing comments are:
 
 ## Code Documentation
 
-**MUST — self-explanatory code.** Every line of code MUST be self-explanatory: it should read the
+**MUST, self-explanatory code.** Every line of code MUST be self-explanatory: it should read the
 way a human explains what the code does, without needing a comment. Achieve this through:
 
 - Expressive, intent-revealing names (see `05-naming.md`).
@@ -211,7 +211,7 @@ way a human explains what the code does, without needing a comment. Achieve this
 - Named constants instead of magic numbers.
 - No clever one-liners; state things plainly.
 
-A line that needs a comment to be understood FAILS this rule — fix the code (rename / extract /
+A line that needs a comment to be understood FAILS this rule: fix the code (rename / extract /
 simplify), do not add the comment.
 
 When a comment is genuinely unavoidable, it may only explain a reason a human cannot read from
@@ -233,9 +233,9 @@ Do not add explanatory comments or documentation blocks unless explicitly asked.
 ### PHP
 
 - **Pint** (`./vendor/bin/pint`) with the default preset (PSR-12 based) or
-  `php-cs-fixer` with PSR-12 — the formatter is recorded in `MASTER_BUILD_SPECIFICATION.md` and
+  `php-cs-fixer` with PSR-12: the formatter is recorded in `MASTER_BUILD_SPECIFICATION.md` and
   `composer.json` scripts.
-- **PHPStan** at the level configured in `phpstan.neon` (default level 5; paths per project —
+- **PHPStan** at the level configured in `phpstan.neon` (default level 5; paths per project,
   typically `src/`, `tests/`).
 
 ---
@@ -245,14 +245,14 @@ Do not add explanatory comments or documentation blocks unless explicitly asked.
 ```
 src/
 ├── Abstractions/
-│   ├── Action.php              (base Action class — handle()/handler())
+│   ├── Action.php              (base Action class, handle()/handler())
 │   ├── IndexAction.php         (base for index/list actions)
 │   └── Repository/
 │       └── Repository.php      (base Repository class)
 ├── Actions/{Context}/          (Create, Update, Delete, Get, Get*, Ensure, …)
 ├── Services/{Context}/         (domain-named services, only when warranted)
-├── Repositories/{Context}/     (data access — the ONLY layer allowed)
-├── Entities/{Context}/         (entity classes — structure + invariants)
+├── Repositories/{Context}/     (data access, the ONLY layer allowed)
+├── Entities/{Context}/         (entity classes, structure + invariants)
 ├── Contracts/
 │   ├── Action/
 │   │   ├── ActionContract.php
@@ -261,7 +261,7 @@ src/
 │   └── Repository/
 │       └── RepositoryContract.php
 ├── Entry/                      (thin transport handlers: HTTP, CLI)
-└── Bootstrap/                  (composition root — container wiring)
+└── Bootstrap/                  (composition root, container wiring)
 ```
 
 The exact source layout (PSR-4 root namespace, `src/` mapping) is recorded in

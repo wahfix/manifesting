@@ -1,8 +1,8 @@
-# NAMING — Conventions for All Artifacts
+# NAMING: Conventions for All Artifacts
 
 This file defines naming conventions for context/action-based, Repository-driven projects. Apply
 them where the technology matches. The PSR-4 root namespace and context names come from
-`MASTER_BUILD_SPECIFICATION.md` — never invent them.
+`MASTER_BUILD_SPECIFICATION.md`, never invent them.
 
 ---
 
@@ -11,7 +11,7 @@ them where the technology matches. The PSR-4 root namespace and context names co
 ### Naming Pattern: `{Namespace}\{Layer}\{Context}\{ClassName}`
 
 Every PHP class follows the pattern rooted at the project's PSR-4 root namespace (example below
-uses `App\` as placeholder — the real root is project-defined):
+uses `App\` as placeholder, the real root is project-defined):
 
 ```
 App\{Layer}\{Context}\{ClassName}
@@ -53,8 +53,8 @@ existing contextual class.
 
 | Method | Purpose | Location |
 |--------|---------|----------|
-| `handle()` | Public entry point — triggers the Action | `Action` base class |
-| `handler()` | Protected — contains actual business logic | Action subclasses |
+| `handle()` | Public entry point: triggers the Action | `Action` base class |
+| `handler()` | Protected: contains actual business logic | Action subclasses |
 | `rules()` | Returns validation rules array | `RuledActionContract` |
 | `all()` | Fetch collection of records | base `Repository` |
 | `find()` | Find by id | base `Repository` |
@@ -63,8 +63,8 @@ existing contextual class.
 | `update()` | Update existing entity | base `Repository` |
 | `delete()` | Delete entity | base `Repository` |
 
-**Never directly call `handler()`** — it is protected and intended for internal use.
-**`execute()` does not exist** anywhere in the action abstraction — do not call it (covered in
+**Never directly call `handler()`**: it is protected and intended for internal use.
+**`execute()` does not exist** anywhere in the action abstraction: do not call it (covered in
 `11-forbidden-behavior.md`).
 
 ---
@@ -85,11 +85,11 @@ $action = $container->get(CreateGroupAction::class);
 $group = $action->handle($payload);
 ```
 
-- `$action->handle($payload)` — public entry point on the instance; `$payload` is a **single
+- `$action->handle($payload)`: public entry point on the instance; `$payload` is a **single
   array** for ruled actions (whole input, optionally with `'id'` or an Entity/Model key merged in).
-- `$action->handle()` — no-arg for non-ruled list actions.
-- `$action->handle($entity)` — only a non-ruled action may take a non-array payload.
-- `$action->execute(...)` — does NOT exist; never call it.
+- `$action->handle()`: no-arg for non-ruled list actions.
+- `$action->handle($entity)`: only a non-ruled action may take a non-array payload.
+- `$action->execute(...)` does NOT exist; never call it.
 
 **NEVER call `handle()` statically** (`SomeAction::handle(...)`). `handle()` is an instance
 method. Always resolve the action and call it on an instance.
@@ -101,7 +101,7 @@ method. Always resolve the action and call it on an instance.
 ### Tables
 
 - Plural, snake_case: `users`, `groups`, `residents`, `articles`.
-- Pivot tables: `{model}_has_{relation}` — `group_members`, `model_has_groups`.
+- Pivot tables: `{model}_has_{relation}`: `group_members`, `model_has_groups`.
 - Table names are recorded in `MASTER_BUILD_SPECIFICATION.md`.
 
 ### Columns
@@ -109,12 +109,12 @@ method. Always resolve the action and call it on an instance.
 - snake_case: `birth_date`, `nik`, `parent_id`.
 - Foreign keys: `{related_table_singular}_id` (e.g., `author_id`, `group_id`, `parent_id`).
 - Timestamps: `created_at`, `updated_at`.
-- Status/enum columns: strings matching the PHP enum values (project decision — record in spec).
+- Status/enum columns: strings matching the PHP enum values (project decision, record in spec).
 
 ### Primary Keys
 
 - Integer auto-increment (`id`) by default; UUID primary keys only when the project explicitly
-  requires them (project decision — record in spec).
+  requires them (project decision, record in spec).
 
 ---
 
@@ -147,7 +147,7 @@ frontend stack, if any, is recorded in `MASTER_BUILD_SPECIFICATION.md`.
 Do NOT use:
 
 - Technical names for domain concepts: `TypeService`, `DataHandler`, `Manager`.
-- Generic names: `Helper.php`, `Utils.php`, `Service.php` — **generic** names are prohibited; a
+- Generic names: `Helper.php`, `Utils.php`, `Service.php`: **generic** names are prohibited; a
   **domain-named** Service (`GroupService`, `ResidentReportService`) is a valid, welcome layer
   pattern (see `03-architecture.md`).
 - Correct: `CreateGroupAction`, `GetResidentsAction`, `GroupRepository`, `ResidentReportService`.

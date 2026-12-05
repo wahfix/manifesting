@@ -1,4 +1,4 @@
-# CANONICAL SNIPPETS — Verbatim Reference (LingSID)
+# CANONICAL SNIPPETS: Verbatim Reference (LingSID)
 
 This module is the **authoritative, verbatim snippet bank** for the LingSID project. Every snippet below is copied unchanged from the actual LingSID codebase and carries its source anchor (`lingusid <path>:<line>`).
 
@@ -8,15 +8,15 @@ This module is the **authoritative, verbatim snippet bank** for the LingSID proj
 2. **Anchor first.** Cross-check every signature (parameter defaults, return types, rule shapes) against the anchor before writing.
 3. **Two styles may exist.** Where the codebase shows two valid forms (e.g. pipe-string vs `Rule::` array rules), the section marks which is canonical for which context. Copy the one matching your context.
 4. **Never copy legacy/broken forms.** `// BAD` blocks show defects that exist in old code; do not reproduce them.
-5. When a snippet references a class method you have not seen in the bank, check the base class in the real repo (`app/Abstractions/…`) — do not invent signatures.
-6. **Evidence-anchored code (hallucination guard).** Before writing any code, enumerate the classes/methods/arguments you plan to use, and verify **each one against the actual codebase** — open the file at its anchor and read the real signature (return type, parameter list, defaults). A symbol you merely *believe* exists ("it probably has `update()`", "the method returns a Model") is not evidence. If verification fails, do not invent — find a real analogue in the bank or the repo, or stop and ask the operator. Memory is a guess; the repo is the source of truth.
-7. After **fixing** a snippet's BAD form, re-verify the arising code compiles **and** the adjacent contracts still match the anchors (return types, rule shapes, array-payload protocol) — a visually-correct copy that breaks a signature is still a bug.
+5. When a snippet references a class method you have not seen in the bank, check the base class in the real repo (`app/Abstractions/…`), do not invent signatures.
+6. **Evidence-anchored code (hallucination guard).** Before writing any code, enumerate the classes/methods/arguments you plan to use, and verify **each one against the actual codebase**: open the file at its anchor and read the real signature (return type, parameter list, defaults). A symbol you merely *believe* exists ("it probably has `update()`", "the method returns a Model") is not evidence. If verification fails, do not invent: find a real analogue in the bank or the repo, or stop and ask the operator. Memory is a guess; the repo is the source of truth.
+7. After **fixing** a snippet's BAD form, re-verify the arising code compiles **and** the adjacent contracts still match the anchors (return types, rule shapes, array-payload protocol). A visually-correct copy that breaks a signature is still a bug.
 
 ---
 
 ## 1. Action Base Classes & Contracts
 
-### `Action` base — `lingusid app/Abstractions/Actions/Action.php:9`
+### `Action` base: `lingusid app/Abstractions/Actions/Action.php:9`
 
 ```php
 abstract class Action
@@ -61,7 +61,7 @@ Signature facts you must preserve:
 - Ruled actions receive the **validated** data as `$validatedPayload`; non-ruled actions only get `$payload`.
 - A ruled action called with a non-array payload throws `InvalidArgumentException('Payload must be an array.')`.
 
-### `IndexAction` base — `lingusid app/Abstractions/Actions/IndexAction.php:7`
+### `IndexAction` base: `lingusid app/Abstractions/Actions/IndexAction.php:7`
 
 ```php
 abstract class IndexAction extends Action implements RuledActionContract
@@ -82,7 +82,7 @@ abstract class IndexAction extends Action implements RuledActionContract
 }
 ```
 
-### `RuledActionContract` — `lingusid app/Contracts/Action/RuledActionContract.php:5`
+### `RuledActionContract`: `lingusid app/Contracts/Action/RuledActionContract.php:5`
 
 ```php
 interface RuledActionContract
@@ -91,7 +91,7 @@ interface RuledActionContract
 }
 ```
 
-### `InvokeableActionContract` — `lingusid app/Contracts/Action/InvokeableActionContract.php:5`
+### `InvokeableActionContract`: `lingusid app/Contracts/Action/InvokeableActionContract.php:5`
 
 ```php
 interface InvokeableActionContract
@@ -100,13 +100,13 @@ interface InvokeableActionContract
 }
 ```
 
-> **Note:** `InvokeableActionContract` declares `__invoke(array $payload)` — there is **no `execute()`** method anywhere in the action abstraction. `$action->execute(...)` appears only in legacy tests and is a **broken reference to a non-existent method**. The invocation API is `handle()`.
+> **Note:** `InvokeableActionContract` declares `__invoke(array $payload)`. There is **no `execute()`** method anywhere in the action abstraction. `$action->execute(...)` appears only in legacy tests and is a **broken reference to a non-existent method**. The invocation API is `handle()`.
 
 ---
 
 ## 2. Ruled Actions (validation in the action)
 
-### Create — pipe-string rules — `lingusid app/Actions/Web/Article/CreateWebArticleAction.php:11`
+### Create: pipe-string rules, `lingusid app/Actions/Web/Article/CreateWebArticleAction.php:11`
 
 ```php
 class CreateWebArticleAction extends Action implements RuledActionContract
@@ -144,7 +144,7 @@ class CreateWebArticleAction extends Action implements RuledActionContract
 }
 ```
 
-### Update — pipe strings + per-record unique — `lingusid app/Actions/Web/Article/UpdateWebArticleAction.php:11`
+### Update: pipe strings + per-record unique, `lingusid app/Actions/Web/Article/UpdateWebArticleAction.php:11`
 
 ```php
 class UpdateWebArticleAction extends Action implements RuledActionContract
@@ -183,7 +183,7 @@ class UpdateWebArticleAction extends Action implements RuledActionContract
 }
 ```
 
-### Create — `Rule::` array style (SID domain) — `lingusid app/Actions/Sid/Resident/CreateSidResidentAction.php:11`
+### Create: `Rule::` array style, SID domain, `lingusid app/Actions/Sid/Resident/CreateSidResidentAction.php:11`
 
 ```php
 class CreateSidResidentAction extends Action implements RuledActionContract
@@ -219,7 +219,7 @@ class CreateSidResidentAction extends Action implements RuledActionContract
 }
 ```
 
-### Update with a Model in the payload — `lingusid app/Actions/Sid/Resident/UpdateSidResidentAction.php:11`
+### Update with a Model in the payload: `lingusid app/Actions/Sid/Resident/UpdateSidResidentAction.php:11`
 
 ```php
 class UpdateSidResidentAction extends Action implements RuledActionContract
@@ -264,7 +264,7 @@ $this->updateSidResidentAction->handle([
 ] + $request->all());
 ```
 
-### Delete — `Rule::exists` — `lingusid app/Actions/Web/Article/DeleteWebArticleAction.php:10`
+### Delete: `Rule::exists`, `lingusid app/Actions/Web/Article/DeleteWebArticleAction.php:10`
 
 ```php
 class DeleteWebArticleAction extends Action implements RuledActionContract
@@ -287,17 +287,17 @@ class DeleteWebArticleAction extends Action implements RuledActionContract
 
 **Rule-style summary (canonical by prevalence):**
 
-- **Pipe strings** (`'required|string|max:255'`) are the canonical form for create/update rules — `Web/Article` and `Group` actions.
-- **Array + `Rule::`** (`Rule::unique(...)`, `Rule::in(...)`, `Rule::exists(...)`) is used where a rule needs chaining or a closure over `$payload` — SID actions and `DeleteWebArticleAction`.
+- **Pipe strings** (`'required|string|max:255'`) are the canonical form for create/update rules: `Web/Article` and `Group` actions.
+- **Array + `Rule::`** (`Rule::unique(...)`, `Rule::in(...)`, `Rule::exists(...)`) is used where a rule needs chaining or a closure over `$payload`: SID actions and `DeleteWebArticleAction`.
 - Use `Rule::unique(Model::class)` (not table strings) for SID; `'unique:web_articles,slug,…'` (table strings) for Web/Article.
 
-> **Caution (verbatim vs correct):** `ModelRepository::update(int|string $id, array $data): bool` returns a **bool**. The `UpdateWebArticleAction` snippet above reassigns that bool to a `WebArticle`-typed variable and calls `->groups()->sync()` on it — a **latent runtime defect** preserved verbatim from the codebase. When writing an update action, return the bool (`: bool`) or re-fetch the model; do not copy the reassignment bug.
+> **Caution (verbatim vs correct):** `ModelRepository::update(int|string $id, array $data): bool` returns a **bool**. The `UpdateWebArticleAction` snippet above reassigns that bool to a `WebArticle`-typed variable and calls `->groups()->sync()` on it: a **latent runtime defect** preserved verbatim from the codebase. When writing an update action, return the bool (`: bool`) or re-fetch the model; do not copy the reassignment bug.
 
 ---
 
 ## 3. Plain (non-ruled) Actions
 
-### Collection query — `lingusid app/Actions/Web/Article/GetWebArticlesAction.php:10`
+### Collection query: `lingusid app/Actions/Web/Article/GetWebArticlesAction.php:10`
 
 ```php
 class GetWebArticlesAction extends Action
@@ -314,7 +314,7 @@ class GetWebArticlesAction extends Action
 }
 ```
 
-### Paginated list — `lingusid app/Actions/Sid/Resident/GetSidResidentsAction.php:9`
+### Paginated list: `lingusid app/Actions/Sid/Resident/GetSidResidentsAction.php:9`
 
 ```php
 class GetSidResidentsAction extends Action
@@ -330,7 +330,7 @@ class GetSidResidentsAction extends Action
 }
 ```
 
-### Delete by Model payload — `lingusid app/Actions/Sid/Resident/DeleteSidResidentAction.php:8`
+### Delete by Model payload: `lingusid app/Actions/Sid/Resident/DeleteSidResidentAction.php:8`
 
 ```php
 class DeleteSidResidentAction extends Action
@@ -348,7 +348,7 @@ class DeleteSidResidentAction extends Action
 
 Here the controller passes the route-model-bound Model itself: `handle($resident)` (`lingusid app/Http/Controllers/Sid/SidResidentController.php:58`).
 
-### Orchestrating other actions + guard clause — `lingusid app/Actions/Group/EnsureSystemGroupExistsAction.php:11`
+### Orchestrating other actions + guard clause: `lingusid app/Actions/Group/EnsureSystemGroupExistsAction.php:11`
 
 ```php
 class EnsureSystemGroupExistsAction extends Action
@@ -393,7 +393,7 @@ Note the two idiomatic details: `protected readonly` promoted properties (sparin
 
 ## 4. Controllers
 
-### Constructor injection style (SID) — `lingusid app/Http/Controllers/Sid/SidResidentController.php:14`
+### Constructor injection style (SID): `lingusid app/Http/Controllers/Sid/SidResidentController.php:14`
 
 ```php
 class SidResidentController extends Controller
@@ -449,7 +449,7 @@ class SidResidentController extends Controller
 }
 ```
 
-### Method injection style (Web) — `lingusid app/Http/Controllers/Web/WebArticleController.php:18`
+### Method injection style (Web): `lingusid app/Http/Controllers/Web/WebArticleController.php:18`
 
 ```php
 public function index(Request $request, GetWebArticlesAction $getWebArticlesAction)
@@ -490,7 +490,7 @@ public function store(Request $request, CreateWebArticleAction $createWebArticle
 
 ## 5. Repositories
 
-### Empty model-inferred repository — `lingusid app/Repositories/Web/WebArticleRepository.php:8`
+### Empty model-inferred repository: `lingusid app/Repositories/Web/WebArticleRepository.php:8`
 
 ```php
 /**
@@ -502,9 +502,9 @@ class WebArticleRepository extends ModelRepository
 }
 ```
 
-The base class resolves the Eloquent model from the repository class name — a repository that covers the standard API (`all`, `find`, `findOrFail`, `store`, `update`, `delete`, `paginate`, `findBySlug`, `with`) is an empty shell. Add a method only when the base does not cover a query.
+The base class resolves the Eloquent model from the repository class name: a repository that covers the standard API (`all`, `find`, `findOrFail`, `store`, `update`, `delete`, `paginate`, `findBySlug`, `with`) is an empty shell. Add a method only when the base does not cover a query.
 
-### Repository with a scoped query — `lingusid app/Repositories/GroupRepository.php:8`
+### Repository with a scoped query: `lingusid app/Repositories/GroupRepository.php:8`
 
 ```php
 class GroupRepository extends ModelRepository
@@ -518,7 +518,7 @@ class GroupRepository extends ModelRepository
 
 Custom query methods use `$this->query(fn (Builder $query) => …)` and return the `Builder`.
 
-### `ModelRepository` base API — `lingusid app/Abstractions/Repository/ModelRepository.php:17`
+### `ModelRepository` base API: `lingusid app/Abstractions/Repository/ModelRepository.php:17`
 
 Methods every repository inherits (verbatim signatures):
 
@@ -538,13 +538,13 @@ public function findBySlug(string $slug, array $columns = ['*']): ?Model
 public function with($relations): Builder
 ```
 
-`ModelRepositoryContract` (`lingusid app/Contracts/Repository/ModelRepositoryContract.php:11`) declares `resolve`, `query`, `all`, `find`, `findOrFail`, `store`, `update`, `delete`, `paginate`, `findBySlug` — extending `RepositoryContract`.
+`ModelRepositoryContract` (`lingusid app/Contracts/Repository/ModelRepositoryContract.php:11`) declares `resolve`, `query`, `all`, `find`, `findOrFail`, `store`, `update`, `delete`, `paginate`, `findBySlug`: extending `RepositoryContract`.
 
 ---
 
 ## 6. Models & Traits
 
-### Simple model — `lingusid app/Models/Sid/SidResident.php:8`
+### Simple model: `lingusid app/Models/Sid/SidResident.php:8`
 
 ```php
 class SidResident extends Model
@@ -576,7 +576,7 @@ class SidResident extends Model
 }
 ```
 
-### Model with relationship + trait — `lingusid app/Models/Web/WebArticle.php:9`
+### Model with relationship + trait: `lingusid app/Models/Web/WebArticle.php:9`
 
 ```php
 class WebArticle extends Model
@@ -619,7 +619,7 @@ class WebArticle extends Model
 }
 ```
 
-### Model with Sluggable — `lingusid app/Models/Group.php:12`
+### Model with Sluggable: `lingusid app/Models/Group.php:12`
 
 ```php
 class Group extends Model
@@ -657,7 +657,7 @@ class Group extends Model
 }
 ```
 
-### Reusable trait — `lingusid app/Abstractions/Traits/Model/HasGroups.php:8`
+### Reusable trait: `lingusid app/Abstractions/Traits/Model/HasGroups.php:8`
 
 ```php
 trait HasGroups
@@ -674,7 +674,7 @@ trait HasGroups
 
 ---
 
-## 7. Enums — `lingusid app/Enums/System/GroupEnum.php:1`
+## 7. Enums: `lingusid app/Enums/System/GroupEnum.php:1`
 
 ```php
 public enum GroupEnum: string
@@ -690,7 +690,7 @@ Enum usage in controllers/actions is via `GroupEnum::CASE->value`, e.g. `$ensure
 
 ---
 
-## 8. Domain Exception — `lingusid app/Exceptions/Model/Group/CircularMembershipException.php:8`
+## 8. Domain Exception: `lingusid app/Exceptions/Model/Group/CircularMembershipException.php:8`
 
 ```php
 class CircularMembershipException extends Exception
@@ -725,7 +725,7 @@ Properties are `public readonly`, the message is built from a translation key wi
 
 ## 9. Tests
 
-### Unit test (Action with mocked repository) — `lingusid tests/Unit/Actions/Group/CreateGroupActionTest.php:12`
+### Unit test (Action with mocked repository): `lingusid tests/Unit/Actions/Group/CreateGroupActionTest.php:12`
 
 ```php
 class CreateGroupActionTest extends TestCase
@@ -764,9 +764,9 @@ class CreateGroupActionTest extends TestCase
 }
 ```
 
-> The original file calls `$action->execute($data)` — that method does not exist on `Action`; the test is a known broken reference. Write new unit tests with `$action->handle($data)`.
+> The original file calls `$action->execute($data)`: that method does not exist on `Action`; the test is a known broken reference. Write new unit tests with `$action->handle($data)`.
 
-### Feature test — `lingusid tests/Feature/Web/WebArticleTest.php:13`
+### Feature test: `lingusid tests/Feature/Web/WebArticleTest.php:13`
 
 ```php
 class WebArticleTest extends TestCase
@@ -822,11 +822,11 @@ class WebArticleTest extends TestCase
 }
 ```
 
-Test naming reality in the codebase: `#[Test]` attribute on every test method, with snake_case descriptive names starting `user_can_…`, `it_…`, or `test_…` — pick the pattern of the neighbouring test file.
+Test naming reality in the codebase: `#[Test]` attribute on every test method, with snake_case descriptive names starting `user_can_…`, `it_…`, or `test_…`: pick the pattern of the neighbouring test file.
 
 ---
 
-## 10. Frontend Page — `lingusid resources/js/pages/Web/Articles/Index.vue:1`
+## 10. Frontend Page: `lingusid resources/js/pages/Web/Articles/Index.vue:1`
 
 ```vue
 <script setup lang="ts">
@@ -946,16 +946,16 @@ Style re-usable in any page: `<script setup lang="ts">`, typed `Props` interface
 These exist in legacy files but are broken or non-canonical. Never copy them into new code; see `11-forbidden-behavior.md`:
 
 ```php
-// BAD — calls a non-existent method (Action has no execute())
+// BAD: calls a non-existent method (Action has no execute())
 $action->execute($data);
 
-// BAD — extra argument is ignored; scalar payload breaks RuledAction
+// BAD: extra argument is ignored; scalar payload breaks RuledAction
 $action->handle($id, $request->all());
 
-// BAD — scalar payload into a RuledAction (throws InvalidArgumentException)
+// BAD: scalar payload into a RuledAction (throws InvalidArgumentException)
 $ruledAction->handle($id);
 
-// BAD — static call to an instance method
+// BAD: static call to an instance method
 XxxAction::handle($data);
 ```
 
@@ -973,7 +973,7 @@ $action->handle();                                // non-ruled action with no in
 
 ## 12. Migrations & Schema
 
-### Create table with FK constraint — `lingusid database/migrations/2025_09_01_024339_create_web_articles_table.php:14`
+### Create table with FK constraint: `lingusid database/migrations/2025_09_01_024339_create_web_articles_table.php:14`
 
 ```php
 return new class extends Migration
@@ -998,7 +998,7 @@ return new class extends Migration
 };
 ```
 
-### Pivot table (morphs + composite unique) — `lingusid database/migrations/2025_07_10_070450_create_model_has_groups_table.php:14`
+### Pivot table (morphs + composite unique): `lingusid database/migrations/2025_07_10_070450_create_model_has_groups_table.php:14`
 
 ```php
 Schema::create('model_has_groups', function (Blueprint $table) {
@@ -1011,7 +1011,7 @@ Schema::create('model_has_groups', function (Blueprint $table) {
 Style facts:
 
 - `$table->id()` integer auto-increment PK; `$table->foreignId(...)->constrained(...)->onDelete('cascade')` for FKs.
-- Pivot tables have NO `id` column — two FKs + optional composite `unique([...], '{table}_group_model_unique')`.
+- Pivot tables have NO `id` column: two FKs + optional composite `unique([...], '{table}_group_model_unique')`.
 - `$table->morphs('groupable')` for polymorphic relation columns (`groupable_id` + `groupable_type`).
 - Self-referencing FK example: `$table->foreignId('parent_id')->nullable()->constrained('menus')->onDelete('cascade')` (`create_menus_table.php:20`).
 - Unique single-column example: `$table->string('slug')->unique()` (`create_groups_table.php:17`).
@@ -1020,7 +1020,7 @@ Style facts:
 
 ## 13. Factories
 
-### Factory with state methods — `lingusid database/factories/GroupFactory.php:9`
+### Factory with state methods: `lingusid database/factories/GroupFactory.php:9`
 
 ```php
 class GroupFactory extends Factory
@@ -1069,15 +1069,15 @@ class GroupFactory extends Factory
 
 Style facts:
 
-- `protected $model = Group::class;` — always declared.
+- `protected $model = Group::class;`, always declared.
 - `definition()` returns deterministic fake data; slug derived from the same `$name` via `Str::slug($name)` (never `$this->faker->slug()` which could disagree with the name).
-- Variants via `state()` returning a factory from a public method (`main()` / `sidebar()` / `footer()`). Other project factories (`MenuFactory`, `TermFactory`, `MetadataFactory`) follow the same shape — `protected $model` + `definition(): array`.
+- Variants via `state()` returning a factory from a public method (`main()` / `sidebar()` / `footer()`). Other project factories (`MenuFactory`, `TermFactory`, `MetadataFactory`) follow the same shape: `protected $model` + `definition(): array`.
 
 ---
 
 ## 14. Seeders
 
-### Idempotent system-group seeder — `lingusid database/seeders/GroupSeeder.php:13`
+### Idempotent system-group seeder: `lingusid database/seeders/GroupSeeder.php:13`
 
 ```php
 class GroupSeeder extends Seeder
@@ -1110,7 +1110,7 @@ Style facts:
 
 ## 15. Middleware
 
-### Share middleware (Inertia data) — `lingusid app/Http/Middleware/ShareDashboardData.php:11`
+### Share middleware (Inertia data): `lingusid app/Http/Middleware/ShareDashboardData.php:11`
 
 ```php
 class ShareDashboardData
@@ -1136,7 +1136,7 @@ class ShareDashboardData
 Style facts:
 
 - Middleware resolves an Action lazily via a closure inside `Inertia::share()` (deferred until the shared data is actually consumed).
-- `handle(Request $request, Closure $next): Response` — standard signature; shared helpers extracted to `protected` methods (`shareMenu(): void`).
+- `handle(Request $request, Closure $next): Response`: standard signature; shared helpers extracted to `protected` methods (`shareMenu(): void`).
 - Sibling middleware: `HandleAppearance.php`, `HandleInertiaRequests.php`, `ShareWebData.php`. Protected app routes run under `['auth', 'verified', ShareDashboardData::class]`.
 
 ---
@@ -1144,14 +1144,14 @@ Style facts:
 ## 16. Policies
 
 > [!WARNING]
-> The ONLY policy file in the reference codebase — `lingusid app/Policies/ContentArticlePolicy.php:8` —
+> The ONLY policy file in the reference codebase, `lingusid app/Policies/ContentArticlePolicy.php:8`,
 > is a **placeholder defect**: it imports `App\Models\Content\ContentArticle` (a model that does NOT
 > exist in the codebase) and every method returns `false`. It is not registered/used anywhere.
 > Do NOT copy it as a template. When a real policy is needed, write one that performs actual
 > authorization (e.g. ownership checks, `$user->can()`, roles) and references a REAL model.
 
 ```php
-// BAD — jangan tiru (lingusid app/Policies/ContentArticlePolicy.php:8)
+// BAD, jangan tiru (lingusid app/Policies/ContentArticlePolicy.php:8)
 class ContentArticlePolicy
 {
     public function viewAny(User $user): bool { return false; }   // placeholder
@@ -1164,16 +1164,16 @@ class ContentArticlePolicy
 **Canonical expectation for new policies** (per `07-security.md`):
 
 - Reference a real model (`App\Models\Web\WebArticle`, `App\Models\Sid\SidResident`, …).
-- Implement actual authorization logic — never ship a `false`-returning stub.
+- Implement actual authorization logic, never ship a `false`-returning stub.
 - Register via `Gate::policy()` / Laravel auto-discovery when referenced from controllers or `$this->authorize()`.
 
 ---
 
 ## Self-Explanatory Code Demonstrations
 
-Constitution principle #13 and `04-coding-standards.md` → Code Documentation demand that every line read like a human explaining what it does — no explanatory comments required. Below: one verbatim GOOD example from LingSID, then an illustrative BAD→GOOD pair.
+Constitution principle #13 and `04-coding-standards.md` → Code Documentation demand that every line read like a human explaining what it does, no explanatory comments required. Below: one verbatim GOOD example from LingSID, then an illustrative BAD→GOOD pair.
 
-### GOOD (verbatim) — guard clause + fluent chain, zero comments — `lingusid app/Actions/Group/EnsureSystemGroupExistsAction.php:25`
+### GOOD (verbatim): guard clause + fluent chain, zero comments, `lingusid app/Actions/Group/EnsureSystemGroupExistsAction.php:25`
 
 ```php
 protected function handler($groupKey = null, array $validatedPayload = []): Group
@@ -1200,7 +1200,7 @@ protected function handler($groupKey = null, array $validatedPayload = []): Grou
 
 What makes this self-explanatory: an early guard throws before work starts, intent-revealing names (`findBySlug`, `createGroupAction`) remove the need for "what/why" comments, conditions are plain (`! $group instanceof Group`), and the return path is linear. Note: no comment restates any line.
 
-### BAD (illustrative — NOT verbatim LingSID) — code that forces a comment
+### BAD (illustrative, NOT verbatim LingSID): code that forces a comment
 
 ```php
 // check if user is admin. if the user is not an admin but has role equal to
@@ -1231,7 +1231,7 @@ return $this->redirectAdminDashboard();
 
 What changed: guarded conditions read as English, repeated intent extracted into named methods/constants, early abort simplifies the happy path, and every comment disappeared because the names carry the meaning.
 
-When real LingSID code is ambiguous (e.g. the `UpdateWebArticleAction` bool-reassignment defect above), the rule is the same: **fix the code, do not comment it** — never copy the defect with an explanatory comment attached.
+When real LingSID code is ambiguous (e.g. the `UpdateWebArticleAction` bool-reassignment defect above), the rule is the same: **fix the code, do not comment it**. Never copy the defect with an explanatory comment attached.
 
 ---
 

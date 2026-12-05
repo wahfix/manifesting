@@ -1,4 +1,4 @@
-# AI INSTRUCTIONS — Module Map & Analysis Report
+# OPENCODE INSTRUCTIONS: Module Map & Analysis Report
 
 This directory is the module set of the vanilla-php instruction system. Read the constitution
 (`ai-instructions.md` at the template root) first, then the modules relevant to your task.
@@ -37,12 +37,12 @@ This directory is the module set of the vanilla-php instruction system. Read the
 
 ## How to Use
 
-1. Read `ai-instructions.md` (constitution) — mandatory.
-2. Read `01-governance.md` + `02-agent-workflow.md` — mandatory.
+1. Read `ai-instructions.md` (constitution), mandatory.
+2. Read `01-governance.md` + `02-agent-workflow.md`: mandatory.
 3. Read `12-project-specific/template-baseline.md` + `12-project-specific/canonical-snippets.md`
-   — the template's declared decisions and reference forms.
+   for the template's declared decisions and reference forms.
 4. Read the topic modules relevant to the task.
-5. Read `MASTER_BUILD_SPECIFICATION.md` at the project root — and create it (via detailed
+5. Read `MASTER_BUILD_SPECIFICATION.md` at the project root, and create it (via detailed
    operator Q&A) if it does not exist yet. This is the project's authoritative definition.
 
 ---
@@ -51,7 +51,7 @@ This directory is the module set of the vanilla-php instruction system. Read the
 
 - **Scope labels** are used consistently per `01-governance.md`: GLOBAL, UNIVERSAL, TEMPLATE,
   PROJECT-SPECIFIC, CONDITIONAL, MODULE, LANGUAGE.
-- **Declared, not repurposed evidence:** the vanilla-php set is a template — its canonical
+- **Declared, not repurposed evidence.** The vanilla-php set is a template: its canonical
   decisions (`template-baseline.md`) and snippets (`canonical-snippets.md`) are declared forms,
   honestly marked, NOT verbatim repo extracts. The moment a consumer project has real code, that
   code becomes the highest evidence source (`01-governance.md`).
@@ -64,10 +64,10 @@ This directory is the module set of the vanilla-php instruction system. Read the
 
 ## Consumer Project Notes
 
-When this template is distributed into a consumer project (`ainstruct vanilla-php`):
+When this template is adopted into a consumer project (manual copy):
 
 - Copy the set to the consumer project root: `ai-instructions.md` + `ai-instructions/`.
 - Create `MASTER_BUILD_SPECIFICATION.md` at the consumer project root (or confirm the existing
-  one) — it is the project's authoritative definition and takes precedence over template rules.
+  one), it is the project's authoritative definition and takes precedence over template rules.
 - Add a `12-project-specific/{project}.md` module for project invariants as the project matures.
-- Do not commit generated artifacts into the AI-Instructions repository itself.
+- Do not commit generated artifacts into the manifesting repository itself.

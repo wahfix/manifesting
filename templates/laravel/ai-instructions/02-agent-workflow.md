@@ -1,4 +1,4 @@
-# AGENT WORKFLOW — Mandatory Development Process
+# AGENT WORKFLOW: Mandatory Development Process
 
 Every code change MUST follow this workflow. Do not skip steps. Do not reorder steps.
 
@@ -43,7 +43,7 @@ Before anything else (even UNDERSTAND), the project's build specification MUST b
    in detail, and precisely. Confirm it with the operator before considering it valid.
 3. Only proceed to UNDERSTAND once the specification is read (or created and confirmed).
 
-**Violation equals total failure** — never write code without the build specification.
+**Violation equals total failure**: never write code without the build specification.
 
 ---
 
@@ -52,7 +52,7 @@ Before anything else (even UNDERSTAND), the project's build specification MUST b
 Before writing any code:
 
 0. `MASTER_BUILD_SPECIFICATION.md` at the project root has been read (or created via detailed
-   operator Q&A) — Step 0. Never skip it.
+   operator Q&A), Step 0. Never skip it.
 1. Read the user's request completely. Do not assume intent.
 2. Identify the domain context (if applicable: SID, Web, System, or project-specific context).
 3. Identify which layers are involved (Controller, Action, Repository, Model, Frontend).
@@ -224,7 +224,7 @@ For a new CRUD feature:
 - [ ] Repository created (extending ModelRepository or equivalent base)
 - [ ] Actions created: Create, Update, Delete, Get, GetAll (as needed)
 - [ ] RuledActions have `rules()` method (if validation needed)
-- [ ] Controller created (thin — delegates to Actions)
+- [ ] Controller created (thin, delegates to Actions)
 - [ ] Frontend pages created (if requested): Index, Create, Edit, Show
 - [ ] Breadcrumbs defined (if applicable)
 - [ ] Tests created (if asked)

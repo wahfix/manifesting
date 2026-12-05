@@ -1,9 +1,9 @@
-# SECURITY — Rules, Auth, Validation
+# SECURITY: Rules, Auth, Validation
 
 This file defines security rules, authentication/authorization patterns, and validation
 requirements. Rules are universal unless marked project-specific where security patterns diverge.
 The project's security specifics (session driver, auth flows, CSRF strategy, upload rules) are
-recorded in `MASTER_BUILD_SPECIFICATION.md` — never invent them.
+recorded in `MASTER_BUILD_SPECIFICATION.md`, never invent them.
 
 ---
 
@@ -16,7 +16,7 @@ approach:
 - **Passwords are NEVER stored in plaintext.** Use `password_hash()` with the `PASSWORD_DEFAULT`
   algorithm; verify with `password_verify()`.
 - **Sessions are server-side and secure.** Session cookie: `HttpOnly`, `Secure` (in production),
-  `SameSite=Lax` (or `Strict` for a higher bar) — per project decision.
+  `SameSite=Lax` (or `Strict` for a higher bar), per project decision.
 - **Regenerate session id on privilege change** (login/logout/password change):
   `session_regenerate_id(true)`.
 - **Logout destroys the session:** `session_unset()` + `session_destroy()` + clear cookie.
@@ -30,7 +30,7 @@ approach:
 - **Authorization is decided server-side in the Entry layer** (or in a reusable guard class),
   never by hiding UI alone.
 - Use a `Guard`/authorization service when rules are reused across handlers (per
-  `03-architecture.md` — Services when warranted).
+  `03-architecture.md`: Services when warranted).
 - New features MUST implement actual authorization logic.
 - Do not ship placeholder guards that return `false` for everything.
 
@@ -54,7 +54,7 @@ public function rules(array $payload): array
 
 The validation engine is project-defined (the templated RuledAction in
 `12-project-specific/canonical-snippets.md` ships a minimal validator; a library such as
-`respect/validation` or `illuminate/validation` MAY be adopted — record the decision in
+`respect/validation` or `illuminate/validation` MAY be adopted: record the decision in
 `MASTER_BUILD_SPECIFICATION.md`).
 
 ### Transport-Level
@@ -68,12 +68,12 @@ params). Business validation lives in RuledActions.
 
 Implement rate limiting for sensitive endpoints (login, registration, password reset, file
 uploads, any endpoint that triggers external side-effects). The mechanism is project-defined
-(middleware layer, a rate-limiter library, or a simple counter in the data store) — record it in
+(middleware layer, a rate-limiter library, or a simple counter in the data store), record it in
 `MASTER_BUILD_SPECIFICATION.md`.
 
 ### CAPTCHA / anti-automation (when bots are a concern)
 
-Add a honeypot field and/or rate limiting on public forms before applying CAPTCHA — CAPTCHA is a
+Add a honeypot field and/or rate limiting on public forms before applying CAPTCHA: CAPTCHA is a
 last resort, not a default.
 
 ---
@@ -86,7 +86,7 @@ last resort, not a default.
   - validate against the actual file content (`finfo`) where feasible, not just the client
     filename/extension.
 - Store sensitive documents on a private disk; public disk only for non-sensitive public assets.
-- Never trust the client filename — sanitize/generate storage names; do not reconstruct paths
+- Never trust the client filename: sanitize/generate storage names; do not reconstruct paths
   from user input.
 - Reject empty uploads / oversized files before processing (fail fast with `ValidationException`).
 
@@ -95,7 +95,7 @@ last resort, not a default.
 ## CORS
 
 - Only enable cross-origin access when an authenticated cross-origin client actually exists.
-- Restrict `allowed_origins`, `allowed_methods`, `allowed_headers` — do not use `*` for
+- Restrict `allowed_origins`, `allowed_methods`, `allowed_headers`: do not use `*` for
   `allowed_origins` when credentials/cookies are involved.
 - Same-origin applications do NOT need CORS; never enable CORS just "in case".
 
@@ -120,7 +120,7 @@ last resort, not a default.
 
 ### Secrets / Configuration
 
-- Secrets (DB credentials, API keys, app keys) live in environment variables / `.env` — NEVER in
+- Secrets (DB credentials, API keys, app keys) live in environment variables / `.env`, NEVER in
   committed files, config arrays committed to git, or inline constants.
 - `.env` is NOT committed; `.env.example` documents the required keys with placeholder values.
 - Rotate secrets before/after exposure; never commit a real secret "temporarily".
@@ -128,7 +128,7 @@ last resort, not a default.
 ### Password Hashing
 
 - `password_hash()` on creation/reset; `password_verify()` on login.
-- Never rehash plaintext values that arrive from a client — hash only on set.
+- Never rehash plaintext values that arrive from a client: hash only on set.
 - Use `password_needs_rehash()` when rehashing on login for algorithm upgrades.
 
 ---
@@ -141,7 +141,7 @@ last resort, not a default.
 4. **ALWAYS** decide authorization server-side.
 5. **ALWAYS** protect state-changing requests against CSRF.
 6. **NEVER** expose sensitive data in responses.
-7. **NEVER** trust user input — always validate.
+7. **NEVER** trust user input, always validate.
 8. **NEVER** commit secrets or API keys to the repository.
 9. **ALWAYS** whitelist upload MIME types and enforce a size limit server-side.
 10. **ALWAYS** rate-limit auth-adjacent and side-effect endpoints.
@@ -154,7 +154,7 @@ last resort, not a default.
 ## Prohibited in Committed Code
 
 The authoritative forbidden list is `11-forbidden-behavior.md` (single source of truth). The
-security-specific highlights below MUST NOT diverge from it — if a rule belongs in the master
+security-specific highlights below MUST NOT diverge from it: if a rule belongs in the master
 list, update it there, not here:
 
 - Using `dd()`, `dump()`, or `ray()` in committed code.

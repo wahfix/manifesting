@@ -1,4 +1,4 @@
-# CODING STANDARDS — Style, Formatting, Conventions
+# CODING STANDARDS: Style, Formatting, Conventions
 
 This file defines coding style, formatting rules, and code conventions. Some rules are universal; others are project-specific.
 
@@ -13,7 +13,7 @@ This file defines coding style, formatting rules, and code conventions. Some rul
 - **Indentation:** 4 spaces (no tabs)
 - **Line endings:** LF
 - **Final newline:** Yes
-- **Strict types:** NOT used (no `declare(strict_types=1)` — project convention)
+- **Strict types:** NOT used (no `declare(strict_types=1)`, project convention)
 - **PHP version:** ^8.2
 
 ### Class Structure
@@ -92,7 +92,7 @@ use App\Repositories\GroupRepository;
 
 ### Canonical Class Skeletons
 
-Copy these skeletons from the verbatim bank `12-project-specific/canonical-snippets.md` — never paraphrase signatures. Skeleton shapes:
+Copy these skeletons from the verbatim bank `12-project-specific/canonical-snippets.md`, never paraphrase signatures. Skeleton shapes:
 
 ```php
 // Ruled Create action (pipe-string rules are predominant)
@@ -129,7 +129,7 @@ class GetXsAction extends Action
 ```
 
 ```php
-// Thin controller — constructor injection (SID style)
+// Thin controller: constructor injection (SID style)
 class XController extends Controller
 {
     public function __construct(
@@ -148,7 +148,7 @@ class XController extends Controller
 ```
 
 ```php
-// Repository — empty shell; model auto-resolved from the class name
+// Repository: empty shell; model auto-resolved from the class name
 /**
  * @extends ModelRepository<X>
  */
@@ -159,7 +159,7 @@ class XRepository extends ModelRepository
 ```
 
 ```php
-// Model — table, fillable, casts, relationships
+// Model: table, fillable, casts, relationships
 class X extends Model
 {
     use HasFactory;
@@ -258,7 +258,7 @@ const submit = () => {
 
 ## Code Documentation
 
-**MUST — self-explanatory code.** Every line of code MUST be self-explanatory: it should read the way a human explains what the code does, without needing a comment. Achieve this through:
+**MUST, self-explanatory code.** Every line of code MUST be self-explanatory: it should read the way a human explains what the code does, without needing a comment. Achieve this through:
 
 - Expressive, intent-revealing names (see `05-naming.md`).
 - Small functions with a single responsibility and short parameter lists.
@@ -267,7 +267,7 @@ const submit = () => {
 - Named constants instead of magic numbers.
 - No clever one-liners; state things plainly.
 
-A line that needs a comment to be understood FAILS this rule — fix the code (rename / extract / simplify), do not add the comment.
+A line that needs a comment to be understood FAILS this rule: fix the code (rename / extract / simplify), do not add the comment.
 
 When a comment is genuinely unavoidable, it may only explain a reason a human cannot read from the code itself: a non-obvious business invariant, framework/performance constraint, or a `why` decision. NEVER re-state what the code does (`// increment total`).
 

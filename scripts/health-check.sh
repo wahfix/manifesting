@@ -1,19 +1,19 @@
 #!/usr/bin/env bash
 #
-# health-check.sh — Instruction Repository Integrity Check
+# health-check.sh: Instruction Repository Integrity Check
 #
-# Verifies the AI-Instructions authoring repository stays consistent:
+# Verifies the manifesting authoring repository stays consistent:
 #   1. Every path token used in backticks across .md files resolves to an
 #      existing file (no broken cross-references / "phantom" modules).
 #   2. Every instruction file under every templates/<Framework>/ directory is
 #      git-tracked (a tracked file is not affected by .gitignore ignores and
 #      reaches PRs).
-#   3. No generated distribution artifacts are present in the repo root.
-#   4. Anti-AI-slop gate (scripts/antislop-check.sh) — dokumen authoring bebas
+#   3. No generated OpenCode adoption artifacts are present in the repo root.
+#   4. Anti-AI-slop gate (scripts/antislop-check.sh): dokumen authoring bebas
 #      pola marketing/AI-slop (buzzword, klaim tanpa bukti, frase generik).
 #
 # Frameworks are auto-discovered: any non-hidden directory under templates/
-# that contains an ai-instructions.md marker file (mirrors ainstruct).
+# that contains an ai-instructions.md marker file.
 #
 # Usage: scripts/health-check.sh [--quiet]
 # Exit code 0 = all checks pass; non-zero = violations found.
@@ -44,8 +44,8 @@ ok() {
 }
 
 # Paths that exist only in consumer projects (referenced in instructions) or that
-# name forbidden generated artifacts — never resolved against this repo.
-SKIP_OR_EXTERNAL='^(app/|resources/|routes/|database/|config/|tests/|vendor/|public/|bootstrap/|node_modules/|stories/|\.github/|\.cursor/|\.clinerules/|\.opencode/|CLAUDE\.md|GEMINI\.md|\.cursorrules|\.windsurfrules|\.continuerules|\.aider\.conf\.yml|opencode\.json|AGENTS\.md|README\.md)'
+# name forbidden generated artifacts: never resolved against this repo.
+SKIP_OR_EXTERNAL='^(app/|resources/|routes/|database/|config/|tests/|vendor/|public/|bootstrap/|node_modules/|stories/|\.github/|\.opencode/|opencode\.json|AGENTS\.md|README\.md)'
 
 cd "$ROOT" || exit 1
 
@@ -68,7 +68,7 @@ say ""
 say "== Referensi silang antar file instruksi =="
 
 # Collect every backtick-coded path token from repo-root and framework markdown files.
-# Vendor skills hidup di <Framework>/opencode/ (mirror .opencode/ root) — konten
+# Vendor skills hidup di <Framework>/opencode/ (mirror .opencode/ root): konten
 # pihak ketiga, bukan anchor instruksi → dilewati seperti .opencode/.
 mapfile -t md_files < <(find . -maxdepth 1 -name '*.md')
 for f in "${framework_dirs[@]}"; do
@@ -115,7 +115,7 @@ for token in "${refs[@]}"; do
     fi
   done
 
-  # Repo-root fallback (scripts, bin, etc.).
+  # Repo-root fallback (scripts, docs, etc.).
   if [[ -z "$resolved" && -f "$token" ]]; then
     resolved="$token"
   fi
@@ -149,21 +149,21 @@ for f in "${framework_dirs[@]}"; do
 done
 
 say ""
-say "== Artefak distribusi tidak boleh ada di root =="
+say "== Artefak adopsi tidak boleh ada di root =="
 
-# Artefak hasil distribusi dilarang di root authoring, KECUALI bila memang
-# file milik repo ini (ter-track git) — mis. .opencode/ agent + config default.
+# Artefak adopsi opencode dilarang di root authoring, KECUALI bila memang
+# file milik repo ini (ter-track git): mis. .opencode/ agent + config default.
 while IFS= read -r artifact; do
   if [[ -e "$artifact" ]]; then
     if [[ -n "$(git ls-files -- "$artifact")" ]]; then
       ok "authoring-owned (tracked): $artifact"
     else
-      fail "artefak distribusi ada di root: $artifact"
+      fail "artefak adopsi ada di root: $artifact"
     fi
   else
     ok "tidak ada $artifact"
   fi
-done < <(printf '%s\n' CLAUDE.md GEMINI.md .cursorrules .windsurfrules .continuerules .clinerules .cursor .aider.conf.yml .github/copilot-instructions.md opencode.json .opencode)
+done < <(printf '%s\n' ai-instructions opencode.json .opencode)
 
 say ""
 say "== Anti-AI-slop gate (dokumen authoring) =="

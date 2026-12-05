@@ -1,8 +1,8 @@
-# FRONTEND — Conditional (applies only when the project has a frontend)
+# FRONTEND: Conditional (applies only when the project has a frontend)
 
 This module applies **only when the project has a frontend layer**. The template does not lock
 the frontend stack (server-rendered templates, a vanilla JS SPA, or a framework are all project
-decisions). The chosen stack is recorded in `MASTER_BUILD_SPECIFICATION.md` — never invent it.
+decisions). The chosen stack is recorded in `MASTER_BUILD_SPECIFICATION.md`, never invent it.
 
 > [!IMPORTANT]
 > These rules apply only to the project's frontend, whatever it is. If the project is backend-only,
@@ -20,12 +20,12 @@ binds the following invariants:
 - **Business logic lives in the backend** (Actions/Services). Templates/JS never implement domain
   rules that the backend does not own.
 - **Validation is authoritative server-side.** Frontend validation is convenience, not security.
-- **The frontend consumes a contract** — payload shapes come from the backend
+- **The frontend consumes a contract**: payload shapes come from the backend
   (`20-frontend-and-contracts.md`), never invented client-side.
 
 ---
 
-## Directory Organization (illustrative — per project decision)
+## Directory Organization (illustrative, per project decision)
 
 When a frontend exists, follow the project's recorded layout (e.g. `public/` for served
 templates/assets, `resources/` for source assets). Examples:
@@ -46,9 +46,9 @@ resources/
 
 **Rules:**
 
-- Templates/views MUST NOT contain business logic — only presentation and the contract values the
+- Templates/views MUST NOT contain business logic, only presentation and the contract values the
   backend provides.
-- User input rendered into output is **escaped** (never raw) — XSS prevention
+- User input rendered into output is **escaped** (never raw), XSS prevention
   (`07-security.md`).
 - Static assets are served from the project's public path; never expose private files.
 
@@ -71,5 +71,5 @@ project modules. Universal rules:
 ## When a Frontend Does Not Exist
 
 Do NOT invent a frontend layer for a backend-only feature. Feature work stops at the Action layer
-by default (`03-architecture.md` — Architectural Decision #6); build frontend pieces only when
+by default (`03-architecture.md`, Architectural Decision #6); build frontend pieces only when
 explicitly requested and the stack is recorded.

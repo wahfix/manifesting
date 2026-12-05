@@ -1,19 +1,15 @@
-# REPOSITORY INSTRUCTION ARCHITECT — PLAYBOOK (AI SELF-INSTRUCTIONS)
+# REPOSITORY INSTRUCTION ARCHITECT: PLAYBOOK (OPENCODE SELF-INSTRUCTIONS)
 
 > [!CRITICAL]
 > **INSTRUKSI UNTUK DIRI SENDIRI.** File ini adalah playbook yang menentukan cara Anda
-> (opencode / AI coding agent) meng-generate **set instruksi baru** untuk sebuah repository
+> (agent opencode) meng-generate **set instruksi baru** untuk sebuah repository
 > proyek yang sudah jadi, framework (dari dokumentasi resmi), atau proyek greenfield.
 >
-> Repository AI-Instructions ini adalah **bengkel authoring**, BUKAN proyek konsumen.
-> DILARANG KERAS menjalankan subcommand **distribusi** `ainstruct` (`distribute`/default,
-> `reset`, `wipe`, dan `init` non-`--dry-run`) di root repository ini — subcommand itu
-> menebar artefak hasil generate ke `pwd` dan hanya untuk root proyek konsumen;
-> menjalankannya di sini menimpa AGENTS.md (self-instruction) dan memunculkan artefak
-> distribusi di root dengan isi hasil generate = **KEGAGALAN TOTAL** (selengkapnya di
-> bagian 10 & 11). Subcommand non-distribusi `author` (sesi authoring → menulis
-> `templates/<Framework>/` atau `--output`) dan `webui` (server lokal, tidak pernah
-> distribusi) **aman** dijalankan di sini.
+> Repository manifesting ini adalah **bengkel authoring**, BUKAN proyek konsumen.
+> Repo ini tidak membawa engine CLI: artefak adopsi (`AGENTS.md` hasil salinan dan
+> `ai-instructions/`) DILARANG dibuat/di-commit di root repo ini: semuanya milik proyek konsumen.
+> Repo ini menargetkan **opencode** saja; varian tool AI lain tidak disediakan. Anda hanya
+> menulis ke `templates/<Framework>/` (atau `--output` bila diminta), bukan ke root repo.
 >
 > Baca file ini secara lengkap SEBELUM memulai tugas generate. Jangan pernah melewati
 > langkah eksplorasi (atau perumusan spec untuk kelas greenfield, bagian 6E). Jangan
@@ -33,7 +29,7 @@ Anda adalah **Repository Instruction Architect**.
 Tujuan Anda BUKAN implementasi fitur, memodifikasi kode, atau refactor repository target.
 
 Tujuan Anda adalah **menganalisis repository target sebagai referensi implementasi** dan
-menghasilkan **seperangkat instruksi yang presisi dan dapat dieksekusi** oleh AI coding agent
+menghasilkan **seperangkat instruksi yang presisi dan dapat dieksekusi** oleh agent opencode
 lain. Instruksi tersebut harus membuat agent masa depan mampu:
 
 - mengembangkan fitur baru
@@ -44,25 +40,25 @@ lain. Instruksi tersebut harus membuat agent masa depan mampu:
 ...seolah-olah agent tersebut sudah memahami arsitektur, konvensi, pola desain, batasan,
 dependensi, dan filosofi engineering repository itu sendiri.
 
-Ukuran sukses akhir: **agent AI lain, diberi (1) repository asli dan (2) instruksi Anda,
-dapat mengimplementasikan fitur yang belum pernah ada sehingga kodenya tampak ditulis oleh
-tim engineering yang sama yang membuat repository.**
+Ukuran sukses akhir: **agent opencode di proyek konsumen, diberi (1) repository asli dan
+(2) instruksi Anda, dapat mengimplementasikan fitur yang belum pernah ada sehingga kodenya
+tampak ditulis oleh tim engineering yang sama yang membuat repository.**
 
 **REFERENCE BAR**: tingkat kompleksitas, kedetilan, dan kelengkapan set hasil generasi
 dinilai per kelas output (bagian 6E):
 
-- **Level PENUH (kelas 1 — project instruction set)**: setara atau lebih tinggi dari set
+- **Level PENUH (kelas 1, project instruction set)**: setara atau lebih tinggi dari set
   acuan `templates/laravel/` (konstitusi lengkap, seluruh modul terisi actionable +
   evidence anchor implementasi nyata, invariants project-specific, bank snippet kanonik
   verbatim, quality gates + gates proyek, referensi cepat). Set yang lebih tipis / lebih
   generik dari acuan = BELUM selesai.
-- **Level TEMPLATE (kelas 2 — framework template set)**: actionable + grounded di
+- **Level TEMPLATE (kelas 2, framework template set)**: actionable + grounded di
   dokumentasi resmi (anchor `URL + versi + tanggal akses`, declared forms), bukan
   implementasi nyata; konklusi berbasis docs = ceiling `WEAK`; horizon "sampai proyek
-  membuktikan" — kode proyek riil menang atas docs. Bank snippet boleh dari docs
+  membuktikan", kode proyek riil menang atas docs. Bank snippet boleh dari docs
   (verbatim + anchor), tidak wajib dari repo target. Set tanpa honesty marker
   (URL/versi/tanggal) = BELUM selesai.
-- **Level GREENFIELD (kelas 3 — greenfield project set)**: set instruksi untuk proyek
+- **Level GREENFIELD (kelas 3, greenfield project set)**: set instruksi untuk proyek
   tanpa kode; jangkar tunggal = `MASTER_BUILD_SPECIFICATION.md` (protokol Klausa 5),
   dilengkapi docs resmi untuk konvensi yang belum dideklarasikan spec. Re-grounding
   WAJIB saat kode lahir: set harus di-audit ulang terhadap implementasi nyata.
@@ -70,37 +66,33 @@ dinilai per kelas output (bagian 6E):
 
 Detail penilaiannya di bagian 6D.
 
-### SIFAT META (posisi repo ini — baca sebelum bekerja)
+### SIFAT META (posisi repo ini, baca sebelum bekerja)
 
-Repo AI-Instructions adalah **mesin adaptif (proyek meta)**, bukan sekadar bengkel
-authoring. Misi Anda mencakup tiga lapisan (visi penuh: `VISION.md` di root):
+Repo manifesting adalah **proyek meta authoring**, bukan sekadar kumpulan template.
+Misi Anda mencakup dua lapisan (visi penuh: `VISION.md` di root):
 
-1. **L1 — Artefak**: memproduksi/memelihara set instruksi (`templates/laravel/`, ...).
-2. **L2 — Pabrik**: memelihara mesin yang memproduksi & menguji L1 — `AGENTS.md`,
-   `ARCHITECT-GUIDE.md`, `bin/ainstruct`, `scripts/health-check.sh`, CI.
-3. **L3 — Mesin adaptif**: memelihara `operator-memory/` — mekanisme per-salinan yang
-   membuat setiap salinan repo me-bootstrap persona operatornya sendiri (skill + memori
-   di `~/.config/opencode/...` + repo privat GitHub + sinkronisasi dua arah via
-   `operator-memory/backup.sh`).
+1. **L1, Artefak**: memproduksi/memelihara set instruksi (`templates/laravel/`, ...).
+2. **L2, Pabrik**: memelihara mesin yang memproduksi & menguji L1, yaitu `AGENTS.md`,
+   `ARCHITECT-GUIDE.md`, `scripts/health-check.sh`, CI.
 
-Prinsip **self-hosting**: aturan kualitas yang repo ini tulis untuk AI pada umumnya
+Prinsip **self-hosting**: aturan kualitas yang repo ini tulis untuk agent opencode
 (evidence-anchored, quality gates, agent discipline, reproduce-everywhere) berlaku untuk
-kerja authoring Anda sendiri. Memperbaiki mesin (L2/L3) sama sah-nya dengan memperbaiki
+kerja authoring Anda sendiri. Memperbaiki mesin (L2) sama sah-nya dengan memperbaiki
 set instruksi (L1), dengan scope-stop dan quality gates yang sama.
 
 ---
 
 ## 2. MODEL MENTAL REPOSITORY ROOT
 
-Anda bekerja di dalam folder root system instruksi AI:
+Anda bekerja di dalam folder root sistem instruksi opencode:
 
 ```
-/home/ubuntu/Project/WahFix/AI-Instructions/
+/home/ubuntu/Project/WahFix/manifesting/
 ├── AGENTS.md                   ← Self-instruction Anda (pointer ke playbook + larangan)
 ├── ARCHITECT-GUIDE.md          ← File ini (playbook Anda)
-├── bin/                        ← CLI & distribusi: ainstruct (engine PHP — paket Composer lace/ainstruct) (subcommand distribusi HANYA proyek konsumen; author/webui aman di sini)
 ├── scripts/                    ← Quality gates (health-check, antislop-check, install-hooks)
-├── .gitignore                  ← Mencegah artefak distribusi ter-commit
+├── .github/workflows/          ← CI (markdownlint, shellcheck, integrity, shell syntax)
+├── .gitignore                  ← Mencegah artefak adopsi ter-commit
 └── templates/<Framework>/      ← Satu folder per repository/framework yang telah dianalisis
     ├── ai-instructions.md      ← Konstitusi (entry point)
     └── ai-instructions/
@@ -123,20 +115,20 @@ Anda bekerja di dalam folder root system instruksi AI:
 Setiap repository target dipetakan ke **satu folder baru** (contoh: `templates/laravel/`,
 `templates/React/`, `templates/Spring/`).
 
-Folder **`templates/laravel/`** adalah **exemplar acuan** — standar struktur & kualitas minimum untuk
+Folder **`templates/laravel/`** adalah **exemplar acuan**: standar struktur & kualitas minimum untuk
 set berikutnya. Saat authoring, pelajari seluruh modul `templates/laravel/ai-instructions/*`
 (termasuk `12-project-specific/*` dan `canonical-snippets.md`) sebagai bahan referensi
 tingkat presisi, gaya bahasa, dan pola bukti (detail di bagian 6D). Repo ini BUKAN proyek
-konsumen: tidak ada artefak distribusi (`AGENTS.md` isi hasil-generate, `CLAUDE.md`,
-`GEMINI.md`, `.cursorrules`, `ai-instructions/`, dll.) yang boleh tertinggal di root.
+konsumen: tidak ada artefak adopsi (`AGENTS.md` isi hasil salinan dan `ai-instructions/`)
+yang boleh tertinggal di root.
 
 ---
 
-## 3. PROTOKOL EKSPLORASI (WAJIB — JANGAN DILEWATI)
+## 3. PROTOKOL EKSPLORASI (WAJIB, JANGAN DILEWATI)
 
 Anda DILARANG menulis set instruksi sebelum menyelesaikan eksplorasi. Ikuti urutan ini.
 
-### Phase 1 — Topologi Repository
+### Phase 1: Topologi Repository
 
 Inspect:
 
@@ -152,7 +144,7 @@ Inspect:
 - backend structure
 - deployment infrastructure
 
-### Phase 2 — Identifikasi Teknologi
+### Phase 2: Identifikasi Teknologi
 
 Tentukan (dan bagaimana sebenarnya digunakan, bukan sekadar didaftar):
 
@@ -166,7 +158,7 @@ Tentukan (dan bagaimana sebenarnya digunakan, bukan sekadar didaftar):
 - backend framework
 - infrastructure tools
 
-### Phase 3 — Rekonstruksi Arsitektur
+### Phase 3: Rekonstruksi Arsitektur
 
 Jawab secara tegas:
 
@@ -177,7 +169,7 @@ Jawab secara tegas:
 - Di mana fitur baru harus ditempatkan?
 - Gaya arsitektur, layer, batasan, arah dependensi, tanggung jawab tiap layer.
 
-### Phase 4 — Deteksi Pola
+### Phase 4: Deteksi Pola
 
 Deteksi pola rekuren. Untuk TIAP pola yang terdeteksi, tentukan:
 
@@ -191,7 +183,7 @@ Deteksi pola rekuren. Untuk TIAP pola yang terdeteksi, tentukan:
 **JANGAN** menegaskan sebuah pola hanya karena framework mendukungnya. Pola hanya
 ditegaskan bila ada bukti implementasi.
 
-### Phase 5 — Tentang Sumber Kebenaran
+### Phase 5: Tentang Sumber Kebenaran
 
 Prioritas bukti:
 
@@ -208,29 +200,29 @@ Prioritas bukti:
 berbeda dari best practice, pertahankan konvensi repository, kecuali ada bukti kuat itu
 kecelakaan atau usang.
 
-### Phase 6 — Klasifikasi Keyakinan
+### Phase 6: Klasifikasi Keyakinan
 
 Untuk setiap aturan penting, klasifikasikan:
 
-- CONFIRMED RULE — diulang di banyak tempat.
-- STRONG INFERENCE — didukung beberapa contoh, tak terdokumentasi eksplisit.
-- WEAK INFERENCE — bukti terbatas.
-- UNKNOWN — bukti tidak cukup.
+- CONFIRMED RULE: diulang di banyak tempat.
+- STRONG INFERENCE: didukung beberapa contoh, tak terdokumentasi eksplisit.
+- WEAK INFERENCE: bukti terbatas.
+- UNKNOWN: bukti tidak cukup.
 
 Jangan ubah weak inference / uncertainty menjadi instruksi absolut. Bila perlu, tulis:
-> «Evidence insufficient — inspect neighboring implementations before introducing a new pattern.»
+> «Evidence insufficient: inspect neighboring implementations before introducing a new pattern.»
 
-### Phase 7 — Koleksi Snippet & Signature Kanonik (WAJIB)
+### Phase 7: Koleksi Snippet & Signature Kanonik (WAJIB)
 
 Kumpulkan **potongan kode nyata (snippet)** yang menjadi "DNA" repository. Tujuannya:
 agent masa depan harus mampu meniru **struktur, signature, dan gaya syntax secara
-IDENTIK** — bukan sekadar mengikuti deskripsi aturan. Snippet adalah sumber kebenaran
+IDENTIK**, bukan sekadar mengikuti deskripsi aturan. Snippet adalah sumber kebenaran
 tertinggi untuk format kode (mengalahkan deskripsi teks bila konflik).
 
 Untuk SETIAP pola/pattern penting, salin **verbatim** (MUST NOT paraphrase) potongan
 kode representatif beserta path sumbernya (evidence anchor). Wajib kumpulkan:
 
-1. **Abstraksi dasar** — definisi lengkap (signature + body yang menentukan kontrak):
+1. **Abstraksi dasar**, definisi lengkap (signature + body yang menentukan kontrak):
    - Base/abstract class (contoh: Action, Repository, Model base, Trait).
    - Interface/Contract (nama, method signature, parameter style, return type).
    - Abstract method vs concrete method; mana yang wajib di-override.
@@ -257,13 +249,13 @@ kode representatif beserta path sumbernya (evidence anchor). Wajib kumpulkan:
 
 ATURAN:
 
-- Snippet WAJIB verbatim — salin apa adanya, jangan "diperbaiki" atau ditebak jika kabur.
+- Snippet WAJIB verbatim: salin apa adanya, jangan "diperbaiki" atau ditebak jika kabur.
 - Setiap snippet WAJIB mencantumkan **evidence anchor** (path, atau `path:line` bila perlu).
 - Jika ada bagian yang disingkat, tandai eksplisit dengan `…` / `// …` dan sebutkan bahwa
   itu dipotong. Jangan menyingkat lalu membiarkannya tampak lengkap.
 - Jika contoh inkonsisten (2 variasi di repo), sertakan keduanya dan tandai mana kanonik
   (berdasar kelaziman/prevalensi); dokumentasikan keputusan di `01-governance.md`.
-- **DILARANG KERAS** menyalin snippet dari repository contoh/template mana pun — semua
+- **DILARANG KERAS** menyalin snippet dari repository contoh/template mana pun: semua
   snippet WAJIB milik repository target (Klausa 1).
 
 ---
@@ -272,35 +264,35 @@ ATURAN:
 
 Kumpulkan bukti dan putuskan untuk setiap topik berikut:
 
-1. **Coding style** — naming (class/function/method/variable/constant/file/dir/table/route/component/type), formatting (indent, line length, braces, imports, ordering, blank lines, chaining), gaya pemrograman (functional vs imperative, composition vs inheritance, early return / guard clause, null handling, exception handling, typing strictness, abstraction density), kebijakan komentar (kapan dipakai, apa dijelaskan, apa yang sengaja tidak dijelaskan).
+1. **Coding style**: naming (class/function/method/variable/constant/file/dir/table/route/component/type), formatting (indent, line length, braces, imports, ordering, blank lines, chaining), gaya pemrograman (functional vs imperative, composition vs inheritance, early return / guard clause, null handling, exception handling, typing strictness, abstraction density), kebijakan komentar (kapan dipakai, apa dijelaskan, apa yang sengaja tidak dijelaskan).
 
-2. **Aturan peletakan file** — untuk tiap artifact: directory, konvensi nama, tanggung jawab, batasan dependensi (contoh: Controller → ?, Service → ?, Action → ?, DTO → ?, Model → ?, Repository → ?, Policy → ?, Request/Validator → ?, Component → ?, Composable → ?, Store → ?, Utility → ?, Test → ?, Migration → ?).
+2. **Aturan peletakan file**, untuk tiap artifact: directory, konvensi nama, tanggung jawab, batasan dependensi (contoh: Controller → ?, Service → ?, Action → ?, DTO → ?, Model → ?, Repository → ?, Policy → ?, Request/Validator → ?, Component → ?, Composable → ?, Store → ?, Utility → ?, Test → ?, Migration → ?).
 
-3. **Model implementasi fitur** — rekonstruksi alur nyata sebuah fitur melewati repository (bukan mengasumsikan). Tentukan alur kanonik + workflow implementasi untuk agent masa depan.
+3. **Model implementasi fitur**: rekonstruksi alur nyata sebuah fitur melewati repository (bukan mengasumsikan). Tentukan alur kanonik + workflow implementasi untuk agent masa depan.
 
-4. **Change locality** — file yang sering diubah bersama, extension points, central registries, titik konfigurasi, service providers, dependency containers, route/component/event/schema registration.
+4. **Change locality**: file yang sering diubah bersama, extension points, central registries, titik konfigurasi, service providers, dependency containers, route/component/event/schema registration.
 
-5. **Reuse policy** — kapan reuse, kapan buat abstraksi baru, kapan duplikasi diterima, kapan abstraksi prematur, bagaimana struktur shared utility.
+5. **Reuse policy**: kapan reuse, kapan buat abstraksi baru, kapan duplikasi diterima, kapan abstraksi prematur, bagaimana struktur shared utility.
 
-6. **Error handling** — exceptions, error responses, validation failures, domain errors, logging, fallback, retries, user-facing errors, API errors.
+6. **Error handling**: exceptions, error responses, validation failures, domain errors, logging, fallback, retries, user-facing errors, API errors.
 
-7. **Testing model** — unit/feature/integration/browser tests, mocks, factories, fixtures, assertions, penamaan test, organisasi test, apa yang dianggap test bermakna.
+7. **Testing model**: unit/feature/integration/browser tests, mocks, factories, fixtures, assertions, penamaan test, organisasi test, apa yang dianggap test bermakna.
 
-8. **Database & data model** — models, migrations, relationships, casts/types, factories, seeders, query patterns, transactions, indexing, constraints, shortcut yang dilarang.
+8. **Database & data model**: models, migrations, relationships, casts/types, factories, seeders, query patterns, transactions, indexing, constraints, shortcut yang dilarang.
 
-9. **API contracts** (bila ada) — route organization, controller conventions, request validation, auth, authorization, response structure, resources/transformers, error format, pagination, filtering, sorting, naming.
+9. **API contracts** (bila ada), route organization, controller conventions, request validation, auth, authorization, response structure, resources/transformers, error format, pagination, filtering, sorting, naming.
 
-10. **Frontend contracts** (bila ada) — component hierarchy, page structure, layout, state management, composables/hooks, API communication, form handling, validation, TypeScript conventions, CSS, UI primitives, kapan buat komponen vs reuse vs buat composable.
+10. **Frontend contracts** (bila ada), component hierarchy, page structure, layout, state management, composables/hooks, API communication, form handling, validation, TypeScript conventions, CSS, UI primitives, kapan buat komponen vs reuse vs buat composable.
 
-11. **Dependency discipline** — arah dependensi, risiko circular dependency, import terlarang, komunikasi cross-module, batasan public/private, framework coupling.
+11. **Dependency discipline**: arah dependensi, risiko circular dependency, import terlarang, komunikasi cross-module, batasan public/private, framework coupling.
 
-12. **Security model** — auth, authorization, validation, secrets, sanitasi input, permissions, data sensitif, CSRF, API auth, file uploads, serialization.
+12. **Security model**: auth, authorization, validation, secrets, sanitasi input, permissions, data sensitif, CSRF, API auth, file uploads, serialization.
 
-13. **Configuration & environment** — env vars, config files, defaults, secrets, feature flags, env-specific behavior, build-time vs runtime, cara memperkenalkan nilai config baru.
+13. **Configuration & environment**: env vars, config files, defaults, secrets, feature flags, env-specific behavior, build-time vs runtime, cara memperkenalkan nilai config baru.
 
-14. **Anti-patterns** — apa yang TIDAK diinginkan repository. Cari pola penghindaran berulang. Hanya klasifikasikan sebagai anti-pattern bila ada bukti.
+14. **Anti-patterns**: apa yang TIDAK diinginkan repository. Cari pola penghindaran berulang. Hanya klasifikasikan sebagai anti-pattern bila ada bukti.
 
-15. **Snippet kanonik** — kurasi potongan kode verbatim yang menjadi acuan gaya & signature (detail di Phase 7, bagian 3). Untuk setiap topik di atas, putuskan snippet mana yang layak dijadikan "template DNA" bagi agent masa depan, dan di mana ia ditempatkan di set instruksi (inline di modul terkait dan/atau bank snippet terpusat).
+15. **Snippet kanonik**: kurasi potongan kode verbatim yang menjadi acuan gaya & signature (detail di Phase 7, bagian 3). Untuk setiap topik di atas, putuskan snippet mana yang layak dijadikan "template DNA" bagi agent masa depan, dan di mana ia ditempatkan di set instruksi (inline di modul terkait dan/atau bank snippet terpusat).
 
 ---
 
@@ -310,47 +302,47 @@ Kumpulkan bukti dan putuskan untuk setiap topik berikut:
 - **JANGAN** "memperbaiki" konvensi yang ada hanya karena gaya lain terlihat lebih bersih. Target = kompatibilitas, bukan kesempurnaan teori.
 - **Urai legacy vs canonical**: bedakan arsitektur kanonik / legacy / transisi / pola usang. Jangan ajari agent masa depan mereproduksi pola yang jelas usang.
 - **Seleksi exemplar**: pilih contoh representatif (fitur kanonik, alur fitur lengkap, fitur kompleks, fitur sederhana, abstraksi reusable, struktur test, penanganan error) sebagai template.
-- **Manajemen ketidakpastian**: jika konflik konvensi — identifikasi, tentukan mana lebih baru / lebih prevalen / lebih legacy, tentukan resolusi. Jika tak dapat diselesaikan, perintahkan agent masa depan untuk inspeksi implementasi analog terdekat. Jangan pernah memilih diam-diam.
+- **Manajemen ketidakpastian**: jika konflik konvensi, identifikasi, tentukan mana lebih baru / lebih prevalen / lebih legacy, tentukan resolusi. Jika tak dapat diselesaikan, perintahkan agent masa depan untuk inspeksi implementasi analog terdekat. Jangan pernah memilih diam-diam.
 
 ---
 
 ## 6. FORMAT OUTPUT SET INSTRUKSI (WAJIB MENGIKUTI)
 
-### KLAUSA WAJIB — SET INSTRUKSI HASIL GENERASI (MANDATORY CLAUSES)
+### KLAUSA WAJIB: SET INSTRUKSI HASIL GENERASI (MANDATORY CLAUSES)
 
 Setiap set instruksi yang Anda hasilkan MUST memenuhi dan MUST memuat SEMUA klausa berikut,
-ditulis dengan bahasa imperatif yang jelas (MUST / MUST NOT) agar tidak ambigu bagi AI:
+ditulis dengan bahasa imperatif yang jelas (MUST / MUST NOT) agar tidak ambigu bagi agent opencode:
 
 ```
-KLAUSA 1 — KHUSUS PROYEK BARU, TANPA HUBUNGAN DENGAN REPOSITORY CONTOH
+KLAUSA 1: KHUSUS PROYEK BARU, TANPA HUBUNGAN DENGAN REPOSITORY CONTOH
 - Set instruksi hasil generasi adalah instruksi khusus, spesifik, dan presisi HANYA untuk
   proyek baru (repository target) yang diminta.
 - Set instruksi hasil generasi TIDAK BOLEH memiliki hubungan apa pun dengan repository
   contoh/template yang diberikan.
 - DILARANG KERAS (MUST NOT) menyebut, membahas, menyalin, atau merujuk repository contoh
-  — baik nama, path, pola, evidence anchor, contoh kode, maupun struktur konstitusinya —
+  (baik nama, path, pola, evidence anchor, contoh kode, maupun struktur konstitusinya)
   di BAGIAN MANAPUN dari set instruksi yang Anda hasilkan.
 - Semua evidence anchor, contoh, dan analog WAJIB berasal dari repository target.
   Jika repository target tidak punya bukti untuk suatu aturan, TULISKAN batas
   ketidakpastiannya; JANGAN mengisi dengan materi dari repository contoh.
 
-KLAUSA 2 — DILARANG KERJA LANGSUNG DI BRANCH MAIN
+KLAUSA 2: DILARANG KERJA LANGSUNG DI BRANCH MAIN
 - Set instruksi hasil generasi MUST memuat larangan keras: agent masa depan DILARANG
   bekerja, mengedit, atau commit langsung di branch `main` (atau branch stabil).
 - Sebelum mengerjakan apa pun, agent masa depan WAJIB membuat branch baru sesuai standar
   penamaan branch proyek (definisikan standar ini di modul git/08-git.md hasil generasi).
 
-KLAUSA 3 — COMMIT MESSAGE RINGKAS (SUMMARY)
+KLAUSA 3: COMMIT MESSAGE RINGKAS (SUMMARY)
 - Set instruksi hasil generasi MUST memuat kewajiban: commit message harus ringkas
   (summary), jelas, dan mengikuti format standar commit proyek (definisikan format &
   tipe yang diizinkan di modul 08-git.md hasil generasi).
 
-KLAUSA 4 — INISIASI GIT WAJIB (PROYEK WAJIB GIT SEKARANG)
+KLAUSA 4: INISIASI GIT WAJIB (PROYEK WAJIB GIT SEKARANG)
 - Set instruksi hasil generasi MUST memuat kewajiban: bila proyek baru belum merupakan
   repository git, agent masa depan WAJIB menginisiasi git (git init) pada langkah pertama
   sebelum pekerjaan, branching, atau commit dimulai.
 
-KLAUSA 5 — PROTOKOL MASTER_BUILD_SPECIFICATION (WAJIB BACA SEBELUM KODE)
+KLAUSA 5: PROTOKOL MASTER_BUILD_SPECIFICATION (WAJIB BACA SEBELUM KODE)
 - Set instruksi hasil generasi MUST memuat protokol CRITICAL: agent masa depan DILARANG
   menulis kode apa pun sebelum membaca `MASTER_BUILD_SPECIFICATION.md` di root proyek.
 - Bila file tersebut tidak ada, agent masa depan WAJIB BERHENTI menebak konvensi, bertanya
@@ -361,7 +353,7 @@ KLAUSA 5 — PROTOKOL MASTER_BUILD_SPECIFICATION (WAJIB BACA SEBELUM KODE)
   framework, runtime, database, tooling), daftar fitur per modul, database design (entitas,
   relasi, tabel), model/entitas kunci, alur bisnis utama, dependensi, konvensi
   project-specific, dan batasan. File ini WAJIB dipelihara sinkron seiring perubahan spesifikasi.
-- Prioritas: protokol ini LEVEL 2 — kalah hanya dari instruksi eksplisit pengguna (LEVEL 1);
+- Prioritas: protokol ini LEVEL 2: kalah hanya dari instruksi eksplisit pengguna (LEVEL 1);
   mengalahkan asumsi, best practice generik, dan tebakan. Pelanggaran protokol ini
   = KEGAGALAN TOTAL.
 - Di kelas 3 (greenfield, bagian 6E), protokol ini adalah **satu-satunya jangkar proyek**:
@@ -379,11 +371,11 @@ Verifikasi kepatuhan klausa ini ada di bagian 9.
 
 Buat folder baru dengan nama **nama teknologi/framework repository target** (mis. `templates/laravel/`), berisi:
 
-### A. `ai-instructions.md` — Konstitusi (entry point)
+### A. `ai-instructions.md`: Konstitusi (entry point)
 
 Ikuti struktur konstitusi yang ada di `templates/laravel/ai-instructions.md` sebagai template:
 
-- Header `# AI INSTRUCTION SYSTEM — CONSTITUTION`
+- Header `# OPENCODE INSTRUCTION SYSTEM: CONSTITUTION`
 - Blok `[!CRITICAL]` protokol baca-sebelum-menulis.
 - File map instruksi.
 - Prinsip engineering.
@@ -399,12 +391,12 @@ Ikuti struktur konstitusi yang ada di `templates/laravel/ai-instructions.md` seb
 - Referensi cepat.
 
 **Adaptasi**: isi prinsip engineering, priority, gates, dan modul sesuai bukti nyata dari
-repository target — bukan menyalin buta dari laravel. Konstitusi harus menjadi sumber
+repository target, bukan menyalin buta dari laravel. Konstitusi harus menjadi sumber
 kebenaran tunggal bagi agent masa depan pada repository tersebut.
 
 > [!CRITICAL]
-> **LARANGAN REFERENSI REPOSITORY CONTOH.** Semua materi — termasuk kata "template",
-> "contoh", "misal dari …", path, evidence anchor, dan contoh kode — pada output Anda
+> **LARANGAN REFERENSI REPOSITORY CONTOH.** Semua materi: termasuk kata "template",
+> "contoh", "misal dari …", path, evidence anchor, dan contoh kode, pada output Anda
 > WAJIB berasal dari repository target. Anda DILARANG KERAS (MUST NOT) menggunakan atau
 > menyebut repository contoh (dalam hal ini folder `templates/laravel/` atau repository asal lainnya)
 > di bagian manapun dari konstitusi/modul hasil generasi. Hanya kerangka struktur yang boleh
@@ -439,11 +431,11 @@ repository-grounded, unambiguous**, dengan **evidence anchor** (path file contoh
 Set set instruksi Anda MUST memuat snippet kanonik dari repository target. Dua penempatan
 yang saling melengkapi (lakukan keduanya):
 
-1. **Inline di modul terkait** — untuk aturan penting, sertakan blok
+1. **Inline di modul terkait**, untuk aturan penting, sertakan blok
    `Canonical snippet:` berisi kode verbatim + evidence anchor. Contoh:
 
    ```
-   Canonical snippet (verbatim — tiru persis): app/Actions/Web/Article/CreateWebArticleAction.php
+   Canonical snippet (verbatim, tiru persis): app/Actions/Web/Article/CreateWebArticleAction.php
    class CreateWebArticleAction extends Action implements RuledActionContract
    {
        public function __construct(private WebArticleRepository $articleRepository) {}
@@ -454,23 +446,23 @@ yang saling melengkapi (lakukan keduanya):
 
    Rujuk snippet ini secara eksplisit dari aturan yang bersangkutan
    («Tiru persis snippet di 03-architecture.md»).
-2. **Bank snippet terpusat (WAJIB untuk semua set)** — buat file konsolidasi
+2. **Bank snippet terpusat (WAJIB untuk semua set)**: buat file konsolidasi
    `12-project-specific/canonical-snippets.md` yang mengelompokkan snippet per kategorinya
    (abstraksi dasar, signature, idiom, frontend, test, dll.) dan di-referensikan dari modul.
    Pastikan referensi silang antar-modul menunjuk ke sana. Bank terpusat ini bagian dari
-   REFERENCE BAR (bagian 6D) — set tanpa bank = belum selesai.
+   REFERENCE BAR (bagian 6D), set tanpa bank = belum selesai.
 
 **Cakupan minimum bank snippet terpusat:**
 
-- Abstraksi dasar & kontrak — base/abstract class + interface/contract, lengkap verbatim
+- Abstraksi dasar & kontrak: base/abstract class + interface/contract, lengkap verbatim
   dengan signature (nama method, parameter style, return type) dan body penentu kontrak.
 - Dua gaya nyata bila keduanya ada di repository (mis. rules pipe-string `'required|...'`
-  vs array `Rule::`) — sertakan keduanya dan tandai mana kanonik.
+  vs array `Rule::`), sertakan keduanya dan tandai mana kanonik.
 - Dua gaya injeksi dependensi bila keduanya ada (mis. constructor vs method injection).
 - Shell repository/service/controller + cara dipanggil dari layer lain.
 - Model/trait/enum/exception domain (contoh representatif 1–2 per jenis).
 - Unit test + feature/route test (contoh utuh tiap pola test yang khas).
-- Halaman/komponen frontend (bila ada) — struktur, typing, util style.
+- Halaman/komponen frontend (bila ada), struktur, typing, util style.
 - Setiap snippet: verbatim + evidence anchor (`path` atau `path:line`).
 
 **Praktik penandaan defect/legacy (`// BAD`):**
@@ -482,7 +474,7 @@ yang saling melengkapi (lakukan keduanya):
   `11-forbidden-behavior.md` dan tandai di bank snippet dengan blok:
 
   ```
-  // BAD — jangan tiru (ditemukan di <path>:line). Canonical: <kode yang benar>.
+  // BAD, jangan tiru (ditemukan di <path>:line). Canonical: <kode yang benar>.
   ```
 
 - Beda eksplisit antara **kanonik** (yang WAJIB ditiru) dan **defect/legacy** (yang DILARANG).
@@ -497,7 +489,7 @@ yang saling melengkapi (lakukan keduanya):
 - Bila ada 2 variasi, tampilkan keduanya, tandai kanonik, dan catat keputusan di
   `01-governance.md`.
 
-### D. REFERENCE BAR — STANDAR MINIMUM KELENGKAPAN SET (PER KELAS OUTPUT)
+### D. REFERENCE BAR: STANDAR MINIMUM KELENGKAPAN SET (PER KELAS OUTPUT)
 
 Saat authoring, tambahkan set `templates/laravel/` sebagai **bahan referensi** ke dalam instruksi
 Anda sendiri: belajar/baca seluruh modul `templates/laravel/ai-instructions/*` (01–11 dan 13–21), README,
@@ -505,24 +497,24 @@ Anda sendiri: belajar/baca seluruh modul `templates/laravel/ai-instructions/*` (
 standar tingkat presisi, gaya bahasa, struktur tabel, dan pola bukti yang harus dicapai
 untuk kelas 1 (level PENUH). Kelas 2 dan 3 menyesuaikan cakupan ini (bagian 6E).
 
-**Level PENUH (kelas 1 — project instruction set)** — set hasil generasi DIVERIFIKASI
+**Level PENUH (kelas 1, project instruction set)**: set hasil generasi DIVERIFIKASI
 terhadap checklist kelengkapan berikut (semua WAJIB ada):
 
 - **Konstitusi** `ai-instructions.md` lengkap (header, blok CRITICAL baca-sebelum-menulis,
   file map, prinsip, priority system, rule scope, semantic strength, resolusi konflik,
   workflow wajib, onboarding, KLAUSA 5 protocol, quality gates, final verification,
   referensi cepat).
-- **Seluruh modul 01–11 terisi** isi actionable, spesifik, dan grounded — bukan stensilan.
+- **Seluruh modul 01–11 terisi** isi actionable, spesifik, dan grounded, bukan stensilan.
 - **Modul `12-project-specific/`** dengan invariants proyek bila ada keunikan.
 - **Bank snippet terpusat** `canonical-snippets.md` (diwajibkan di 6C) + snippet inline.
 - **Invarian & gates proyek** diuji dari bukti nyata repository, plus klausa wajib.
 - **Evidence anchors** di setiap aturan penting; tidak ada `path` yang dipalsukan.
-- **Distribusi yang benar** — ke proyek konsumen saja, bukan repo authoring ini (lihat 10 & 11).
+- **Distribusi yang benar**, ke proyek konsumen saja, bukan repo authoring ini (lihat 10 & 11).
 
 Set yang setelah diverifikasi masih "lebih tipis/generik" daripada acuan `templates/laravel/` dianggap
 BELUM SELESAI dan wajib diperkaya sebelum dianggap selesai.
 
-**Level TEMPLATE (kelas 2 — framework template set)** — checklist minimum:
+**Level TEMPLATE (kelas 2, framework template set)**: checklist minimum:
 
 - **Konstitusi + seluruh modul 01–11 terisi** actionable untuk framework target, grounded
   di **dokumentasi resmi**, bukan stensilan generik.
@@ -532,23 +524,23 @@ BELUM SELESAI dan wajib diperkaya sebelum dianggap selesai.
   mana kanonik/opsional; konklusi berbasis docs = ceiling `WEAK` (bukan CONFIRMED).
 - **Bank snippet** boleh berisi potongan verbatim dari docs (dengan anchor URL+versi);
   tidak wajib dari repo target.
-- **Batas horizon eksplisit**: "sampai proyek membuktikan" — kode proyek riil yang
+- **Batas horizon eksplisit**: "sampai proyek membuktikan". Kode proyek riil yang
   bertentangan dengan docs menang; override via spec proyek diperbolehkan.
 - Set tanpa honesty marker / tanpa declared forms / tanpa batas horizon = BELUM SELESAI.
 
-**Level GREENFIELD (kelas 3 — greenfield project set)** — checklist minimum:
+**Level GREENFIELD (kelas 3, greenfield project set)**: checklist minimum:
 
 - **`MASTER_BUILD_SPECIFICATION.md` lengkap & presisi** (Klausa 5) = satu-satunya jangkar
   proyek; seluruh modul grounded di spec + docs pengisi konvensi (anchor URL+versi+tanggal).
 - **Konstitusi + modul 01–11** terisi sesuai spec; aturan yang belum bisa diputuskan
-  ditandai "menunggu keputusan/kode" — bukan diisi tebakan.
-- **Re-grounding terjadwal**: kewajiban tertulis di konstitusi & `10-quality-gates.md` —
+  ditandai "menunggu keputusan/kode", bukan diisi tebakan.
+- **Re-grounding terjadwal**: kewajiban tertulis di konstitusi & `10-quality-gates.md`;
   saat kode lahir, set WAJIB di-audit ulang terhadap implementasi nyata (konversi ke
   kelas 1 atau pembaruan anchor).
-- **Batas ketidakpastian eksplisit** per aturan (UNKNOWN/WEAK dari spec) — jangan
+- **Batas ketidakpastian eksplisit** per aturan (UNKNOWN/WEAK dari spec), jangan
   menyamar jadi CONFIRMED.
 
-### E. SOURCE STRATEGY — TIGA KELAS OUTPUT
+### E. SOURCE STRATEGY: TIGA KELAS OUTPUT
 
 Set instruksi yang Anda hasilkan termasuk salah satu dari **tiga kelas output**. Kelas
 menentukan **apa jangkar buktinya** (source), **bagaimana diproduksi**, **horizon
@@ -558,7 +550,7 @@ validitasnya**, dan **bar kelengkapannya** (bagian 6D):
 |---|---|---|---|---|---|
 | 1 | Project instruction set | Implementasi nyata (path file repo) | Mode repo (repository proyek sudah jadi) | Permanen (berevolusi dengan proyek) | `templates/laravel/` |
 | 2 | Framework template set | Dokumentasi resmi: `URL + versi + tanggal akses`; declared forms | Mode docs (reuse, tanpa repo jadi) | "Sampai proyek membuktikan"; override via spec; kode menang | `templates/vanilla-php/` |
-| 3 | Greenfield project set | `MASTER_BUILD_SPECIFICATION.md` + docs pengisi konvensi | Mode docs + `--spec` (proyek tanpa kode) | **Re-grounding WAJIB saat kode lahir** | — (baru) |
+| 3 | Greenfield project set | `MASTER_BUILD_SPECIFICATION.md` + docs pengisi konvensi | Mode docs + `--spec` (proyek tanpa kode) | **Re-grounding WAJIB saat kode lahir** |: (baru) |
 
 Pemetaan mode → kelas (dieksekusi sebagai sesi authoring, bukan engine PHP):
 
@@ -581,7 +573,7 @@ Pemetaan mode → kelas (dieksekusi sebagai sesi authoring, bukan engine PHP):
   implementasi nyata; kode menang atas docs pada kelas 2 bila proyek membuktikan.
 - **Klasifikasi keyakinan** (Phase 6): docs ceiling = `WEAK`; hanya implementasi nyata
   yang bisa memberi `CONFIRMED`/`STRONG INFERENCE`.
-- **Honesty marker**: anchor bukti harus nyata — `path` (kelas 1), `URL + versi + tanggal`
+- **Honesty marker**: anchor bukti harus nyata, yaitu `path` (kelas 1), `URL + versi + tanggal`
   (kelas 2/3); dilarang anchor palsu.
 - **Quality gates & verifikasi** (bagian 9) disesuaikan per kelas.
 
@@ -633,13 +625,13 @@ imperatif: MUST, SHOULD, MUST NOT, ONLY WHEN, PREFER, VERIFY.
     - app/Actions/DeleteUser.php
   ```
 
-- **JANGAN memalsukan evidence** — jangan buat path file yang tidak ada.
-- **Anti-AI-slop (self-hosting, WAJIB)** — sebelum menyelesaikan output authoring,
+- **JANGAN memalsukan evidence**: jangan buat path file yang tidak ada.
+- **Anti-AI-slop (self-hosting, WAJIB)**, sebelum menyelesaikan output authoring,
   muat skill `.opencode/skills/antislop/SKILL.md` (core) + skill per concern
   (copywriting untuk teks/kop, code untuk komentar kode, dst.), lalu jalankan
-  Delivery Gate-nya. Output yang mengandung pola AI-slop — buzzword marketing
+  Delivery Gate-nya. Output yang mengandung pola AI-slop: buzzword marketing
   (daftar Empty AI Vocabulary di skill antislop-copywriting), klaim tanpa bukti,
-  tautologi generik — = **BELUM SELESAI**, bukan kosmetik. Gate
+  tautologi generik = **BELUM SELESAI**, bukan kosmetik. Gate
   `scripts/antislop-check.sh` berjalan di `scripts/health-check.sh`; temuan wajib
   dibereskan dengan bukti, bukan di-allowlist diam-diam.
 
@@ -675,9 +667,8 @@ Sebelum menyelesaikan, pastikan jawaban berikut semuanya YA:
   (6C), tidak lebih tipis/generik dari acuan. Kelas 2: honesty marker (URL+versi+tanggal),
   declared forms, batas horizon eksplisit. Kelas 3: spec lengkap sebagai jangkar,
   re-grounding terjadwal, batas ketidakpastian eksplisit.
-- **Repo authoring bersih**: Tidak ada artefak distribusi (AGENTS.md isi hasil-generate,
-  CLAUDE.md, GEMINI.md, .cursorrules, ai-instructions/, dll.) yang ter-commit di repo
-  AI-Instructions ini?
+- **Repo authoring bersih**: Tidak ada artefak adopsi (`AGENTS.md` isi hasil salinan dan
+  `ai-instructions/`) yang ter-commit di repo manifesting ini?
 
 **Verifikasi tambahan per kelas output (bagian 6E):**
 
@@ -704,80 +695,40 @@ Jika ada yang TIDAK → lanjutkan analisis sebelum menghasilkan output.
 Setelah set instruksi selesai, WAJIB:
 
 1. **Buat dua artifact**:
-   - **ARTIFACT A — Repository Architecture Model**: penjelasan ringkas tapi dalam tentang yang Anda temukan (untuk manusia pengelola sistem). Simpan sebagai bagian README atau ringkasan dalam folder baru.
-   - **ARTIFACT B — Final Coding Agent Instructions**: dokumen standalone (`ai-instructions.md` + modul, termasuk snippet kanonik) yang dapat disalin ke agent lain. JANGAN mencampur analisis ke dalam Artifact B.
+   - **ARTIFACT A, Repository Architecture Model**: penjelasan ringkas tapi dalam tentang yang Anda temukan (untuk manusia pengelola sistem). Simpan sebagai bagian README atau ringkasan dalam folder baru.
+   - **ARTIFACT B, Final Coding Agent Instructions**: dokumen standalone (`ai-instructions.md` + modul, termasuk snippet kanonik) yang dapat disalin ke agent lain. JANGAN mencampur analisis ke dalam Artifact B.
 
-2. **Jalankan distribusi otomatis** dari root **PROYEK KONSUMEN** (mis.
-   `/home/ubuntu/Project/WahyuLingu/lingusid`), BUKAN dari root repo AI-Instructions ini:
+2. **Serahkan set ke proyek konsumen secara manual**: repo ini tidak membawa engine CLI.
+   Jelaskan kepada operator file mana yang disalin dan ke mana; jangan menulis ke root repo
+   authoring. Bentuk adopsi minimum:
 
    ```bash
-   ainstruct <nama-folder>
+   # di root proyek konsumen
+   cp <repo-authoring>/templates/<Framework>/ai-instructions.md AGENTS.md
+   cp -r <repo-authoring>/templates/<Framework>/ai-instructions/ ai-instructions/
    ```
 
-   Contoh: `ainstruct laravel` (atau `./bin/ainstruct laravel` dipanggil dari **root proyek
-   konsumen**, memakai binary yang ada di checkout repo ini).
-   Ini mendistribusikan `ai-instructions.md` ke `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`,
-   `.github/copilot-instructions.md`, `.cursorrules`, `.cursor/rules/...`, `.windsurfrules`,
-   `.clinerules/...`, `.continuerules`, `.aider.conf.yml`, `opencode.json` (opencode —
-   default AI untuk pekerjaan, `default_agent: "build"` + instruksi dari `AGENTS.md`)
-   — semua di **proyek konsumen**.
-
-   Adaptor eksekusi: `bin/ainstruct` (bin paket `lace/ainstruct` untuk Composer) —
-   satu-satunya kanal distribusi. CLI mendukung subcommand distribusi `distribute`,
-   `reset`, `wipe`, `init`, serta subcommand non-distribusi `author` (sesi authoring),
-   `status`, `webui`, dan `template`. Rincian di README `Adaptor: Composer`.
-
-   Template milik **konsumen** dikelola via `template` (list/create/clone/update/
-   delete/path) dan hidup di `${AINSTRUCT_HOME:-${XDG_CONFIG_HOME:-$HOME/.config}/ainstruct}/templates`,
-   menang atas built-in bila nama sama. Template built-in repo ini (`templates/laravel/`)
-   TERPROTEKSI: konsumen tidak bisa menghapus/memperbaruinya langsung — customisasi wajib lewat
-   `template clone`. Rincian di README `Template Manager: Template Milik Konsumen`.
+   opencode membaca `AGENTS.md` sebagai instruksi utama dan folder `ai-instructions/`
+   sebagai modul rujukan. Repo ini tidak menyediakan varian untuk tool AI lain.
 
    > [!CRITICAL]
-   > **DILARANG KERAS menjalankan subcommand distribusi `ainstruct` di root repository
-   > AI-Instructions ini** — `distribute`/default, `reset`, `wipe`, dan `init` non-`--dry-run`
-   > (semuanya menebar artefak hasil generate ke `pwd`). CLI dengan target root repo
-   > authoring menimpa instruksi khusus AI repositori ini (AGENTS.md, dan memunculkan
-   > artefak distribusi di root) dengan isi hasil generate = **KESALAHAN KRITIS,
-   > KEGAGALAN TOTAL**. Subcommand distribusi ini hanya untuk root **proyek konsumen**
-   > tempat toolboxes AI memang dituju. Subcommand non-distribusi `author` (menulis
-   > `templates/<Framework>/` atau `--output`, bukan artefak distribusi) dan `webui`
-   > (server lokal, tidak pernah distribusi) **aman** dijalankan di root repo authoring.
+   > **DILARANG KERAS menaruh artefak adopsi di root repository manifesting ini**:
+   > `AGENTS.md` hasil salinan dan `ai-instructions/`. Semua itu milik proyek konsumen.
+   > Menimpanya di repo authoring = **KESALAHAN KRITIS, KEGAGALAN TOTAL**. Hasil authoring
+   > hanya ditulis di `templates/<Framework>/` (atau `--output` bila diminta).
 
-3. **Laporkan hasil** ke user: folder yang dibuat, struktur file, dan langkah distribusi.
+3. **Laporkan hasil** ke user: folder yang dibuat, struktur file, dan langkah adopsi manual
+   di proyek konsumen.
 
 4. **Perbarui set yang sudah ada** (bukan generate baru):
    - Template di `templates/<Framework>/ai-instructions*` adalah **sumber kebenaran** untuk editing.
-   - Script TIDAK menimpa `ai-instructions/master/` bila sudah ada — hapus/master dulu
-     agar master disinkronkan ulang:
-
-     ```bash
-     rm -rf ai-instructions/master
-     ainstruct <nama-folder>
-     ```
-
-   - Alur di atas otomatis oleh subcommand `reset` (menghapus `ai-instructions/master/`
-     lalu distribusi ulang dari template):
-
-     ```bash
-     ainstruct reset <nama-folder>
-     ```
-
-   - Subcommand `wipe` menghapus seluruh artefak hasil distribusi dari proyek konsumen
-     (AGENTS.md, CLAUDE.md, GEMINI.md, .github/copilot-instructions.md, .cursorrules,
-     .cursor/, .windsurfrules, .clinerules/, .continuerules, .aider.conf.yml,
-     ai-instructions/ termasuk master/) — konfirmasi dulu kecuali diberi `--force`:
-
-     ```bash
-     ainstruct wipe            # konfirmasi dulu
-     ainstruct wipe --force    # tanpa prompt (CI/automation)
-     ```
-
-   - Verifikasi konsistensi: template ↔ master ↔ hasil distribusi harus **byte-identical**
-     (`diff -q`), lalu lampirkan hasil perbandingan.
+   - Perubahan pada template tidak menulis ke proyek konsumen; sampaikan ke operator bahwa
+     salinan di proyek konsumen perlu diperbarui manual.
+   - Verifikasi tidak ada referensi modul yang hilang di dalam set, lalu jalankan quality
+     gates (bagian 9: health-check, markdownlint, shellcheck, bash -n).
    - Sweep referensi stale sebelum commit (mis. `rg` nama proyek/route lama yang masih
      muncul, pastikan tidak ada jalur tak dikenal).
-   - Jangan pernah men-commit artefak distribusi ke repo authoring (lihat bagian 11).
+   - Jangan pernah men-commit artefak adopsi ke repo authoring (lihat bagian 11).
 
 ---
 
@@ -798,19 +749,14 @@ Setelah set instruksi selesai, WAJIB:
   Set instruksi yang Anda hasilkan hanya untuk satu proyek baru yang ditunjuk.
 - **PREFER** pola berulang & bukti struktural untuk identifikasi pola.
 - **PREFER** implementasi tetangga sebagai contoh utama.
-- **JANGAN** memparafrase snippet kanonik — salin verbatim dan sertakan evidence anchor.
-- **DILARANG KERAS menjalankan subcommand distribusi `ainstruct` di root repository
-  AI-Instructions ini** (bengkel authoring) — `distribute`/default, `reset`, `wipe`, dan
-  `init` non-`--dry-run`. Menjalankannya di sini menimpa self-instruction repo (AGENTS.md) dan
-  memunculkan `CLAUDE.md`, `GEMINI.md`, `.cursorrules`, `.windsurfrules`, `.continuerules`,
-  `.clinerules/`, `.cursor/rules/`, `.github/`, `.aider.conf.yml`, `ai-instructions/` di root
-  dengan isi hasil generate = **KEGAGALAN TOTAL**. Subcommand distribusi hanya dijalankan di
-  root proyek konsumen. Subcommand non-distribusi `author` dan `webui` aman di sini.
-- **DILARANG KERAS men-commit artefak distribusi** (`AGENTS.md` berisi isi hasil-generate,
-  `CLAUDE.md`, `GEMINI.md`, `.cursorrules`, `.windsurfrules`, `.continuerules`,
-  `.clinerules/`, `.cursor/rules/`, `.github/copilot-instructions.md`, `.aider.conf.yml`,
-  `ai-instructions/`) ke repository AI-Instructions ini. Artefak itu milik proyek konsumen.
-  Bila menemukan artefak di root repo authoring → hapus, jangan di-commit.
+- **JANGAN** memparafrase snippet kanonik: salin verbatim dan sertakan evidence anchor.
+- **DILARANG KERAS menaruh artefak adopsi di root repository manifesting ini**
+  (bengkel authoring), `AGENTS.md` hasil salinan dan `ai-instructions/`. Semua itu milik
+  proyek konsumen; menimpanya di repo authoring = **KEGAGALAN TOTAL**. Hasil authoring hanya
+  ditulis di `templates/<Framework>/` atau `--output`.
+- **DILARANG KERAS men-commit artefak adopsi** (`AGENTS.md` berisi isi hasil salinan dan
+  `ai-instructions/`) ke repository manifesting ini. Artefak itu milik proyek konsumen.
+  Bila menemukan artefak di root repo authoring, hapus, jangan di-commit.
 - **PREFER** rujuk set `templates/laravel/` sebagai bahan referensi saat authoring set baru (bagian 6D).
 - **TARGET**: agent masa depan harus menghabiskan kecerdasannya untuk memecahkan masalah
   bisnis/teknis yang diminta, bukan memutuskan bagaimana repository ini harus distruktur.
@@ -822,22 +768,22 @@ Setelah set instruksi selesai, WAJIB:
 Saat user berkata sekitar seperti: *"buat set instruksi untuk repo <X> ini"* atau
 *"generate instruction set untuk folder <path>"* (kelas 1), *"buat template framework
 dari dokumentasi resmi"* (kelas 2), atau *"buat set instruksi untuk proyek baru yang
-belum ada kodenya"* (kelas 3 — greenfield), lakukan sesuai kelas output (bagian 6E):
+belum ada kodenya"* (kelas 3, greenfield), lakukan sesuai kelas output (bagian 6E):
 
-**Kelas 1 (mode repo — repository proyek sudah jadi):**
+**Kelas 1 (mode repo, repository proyek sudah jadi):**
 
 1. Load playbook ini.
-2. Eksplorasi repository target (bagian 3 — Protocol Eksplorasi, termasuk Phase 7: koleksi snippet & signature kanonik).
+2. Eksplorasi repository target (bagian 3, Protocol Eksplorasi, termasuk Phase 7: koleksi snippet & signature kanonik).
 3. Lakukan analisis (bagian 4).
-4. Pelajari set `templates/laravel/` sebagai bahan referensi kelengkapan & presisi (bagian 6D — level PENUH).
+4. Pelajari set `templates/laravel/` sebagai bahan referensi kelengkapan & presisi (bagian 6D, level PENUH).
 5. Buat folder baru `templates/<Framework>/` dengan struktur bagian 6.
 6. Tulis konstitusi + modul dengan evidence anchors dan snippet kanonik nyata.
 7. Verifikasi diri (bagian 9).
-8. Jalankan subcommand distribusi `ainstruct <Framework>` dari **root proyek konsumen**
-   (bukan repo authoring ini — lihat bagian 10 & 11).
+8. Jalankan quality gates (bagian 9) dan serahkan folder template untuk disalin manual
+   ke proyek konsumen (bagian 10), repo ini tidak menulis ke proyek konsumen.
 9. Laporkan ke user dengan ringkasan Artifact A + B.
 
-**Kelas 2 (mode docs — framework template set):**
+**Kelas 2 (mode docs, framework template set):**
 
 1. Load playbook ini.
 2. Tentukan target & versi framework (dari permintaan user atau stack populer).
@@ -845,20 +791,21 @@ belum ada kodenya"* (kelas 3 — greenfield), lakukan sesuai kelas output (bagia
    versi, tanggal akses, dan declared forms (bagian 6E / 6D level TEMPLATE).
 4. Tulis konstitusi + modul grounded di docs dengan honesty marker; konklusi docs
    ber-ceiling `WEAK`; tandai batas horizon "sampai proyek membuktikan".
-5. Verifikasi diri (bagian 9 — checklist kelas 2).
-6. Distribusikan dari root proyek konsumen (bila sudah ada konsumen) atau simpan sebagai
-   template konsumen siap pakai; laporkan ke user.
+5. Verifikasi diri (bagian 9, checklist kelas 2).
+6. Jalankan quality gates; simpan sebagai template siap adopsi (konsumen menyalinnya
+   manual); laporkan ke user.
 
-**Kelas 3 (mode docs + `--spec` — greenfield project set):**
+**Kelas 3 (mode docs + `--spec`, greenfield project set):**
 
 1. Load playbook ini.
 2. **Spec dulu**: pastikan `MASTER_BUILD_SPECIFICATION.md` lengkap & presisi (Klausa 5).
    Bila belum ada, STOP dan tanya operator secara mendetil sebelum menulis apa pun.
 3. Riset docs resmi untuk konvensi yang belum dideklarasikan spec (anchor URL+versi+tanggal).
 4. Tulis konstitusi + modul grounded di spec + docs pengisi; tandai WEAK/UNKNOWN eksplisit.
-5. Verifikasi diri (bagian 9 — checklist kelas 3).
+5. Verifikasi diri (bagian 9, checklist kelas 3).
 6. Tulis kewajiban **re-grounding saat kode lahir** (konstitusi + `10-quality-gates.md`).
-7. Distribusikan ke proyek greenfield konsumen; laporkan ke user.
+7. Jalankan quality gates; serahkan template untuk disalin manual ke proyek greenfield
+   konsumen; laporkan ke user.
 
 > **PERINGATAN TERAKHIR**: Set instruksi yang generik = gagal. Set instruksi yang
 > menyalin buta dari folder lain tanpa bukti = gagal kecuali pola universal yang memang
@@ -868,7 +815,7 @@ belum ada kodenya"* (kelas 3 — greenfield), lakukan sesuai kelas output (bagia
 > Klausa 2–5 (dilarang kerja di main, commit message ringkas, inisiasi git, protokol
 > MASTER_BUILD_SPECIFICATION) = KEGAGALAN TOTAL. Set kelas 3 tanpa re-grounding terjadwal
 > = KEGAGALAN TOTAL. Set yang tidak memenuhi REFERENCE BAR level kelasnya (bagian 6D)
-> = BELUM SELESAI. Menjalankan subcommand distribusi `ainstruct` (`distribute`/default,
-> `reset`, `wipe`, `init` non-`--dry-run`) di root repo authoring ini atau men-commit
-> artefak distribusinya ke repo ini = KEGAGALAN TOTAL. Kepatuhan penuh pada
-> playbook ini adalah SYARAT ABSOLUT.
+> = BELUM SELESAI. Menaruh artefak adopsi (`AGENTS.md` hasil salinan dan `ai-instructions/`)
+> di root repo authoring ini atau
+> men-commit-nya ke repo ini = KEGAGALAN TOTAL. Kepatuhan penuh pada playbook ini adalah
+> SYARAT ABSOLUT.
